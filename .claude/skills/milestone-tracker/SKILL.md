@@ -94,4 +94,6 @@ anything the review changed must keep `docs/build-progress.md` honest.
 - Plain markdown only. No HTML files, no extra pages, no scripts.
 - Checklist items describe outcomes the user can recognize, not internal file paths.
 - Never tick an item before it is truly done and verified.
+- Never mark a milestone done while the build is red: `pnpm verify` must pass at the
+  moment you tick it.
 - House style applies: no em or en dashes anywhere (test-enforced).

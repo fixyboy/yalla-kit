@@ -30,7 +30,8 @@ Key differences already applied in this repo:
 - `src/lib/supabase/` - `client.ts` (browser), `server.ts` (RSC/route handlers), `proxy-session.ts` (session refresh + route guard).
 - `src/proxy.ts` - i18n locale resolution → Supabase session refresh → `/{locale}/app` protection.
 - `src/app/[locale]/(website)/` - public marketing pages. `(auth)/` - sign-in. `(app)/app/` - protected product pages.
-- `src/components/ui/` - shadcn/ui components, generated with the RTL preset. Add more via `pnpm dlx shadcn@latest add <name> -y` (or the `/add-ui` command). Radix direction is wired in `src/components/providers.tsx`.
+- `src/components/ui/` - shadcn/ui components, generated with the RTL preset. Add more via `pnpm dlx shadcn@latest add <name> -y` (or the `/add-ui` command). Radix direction is wired in `src/components/providers.tsx`. Also holds the animated components (`marquee`, `infinite-slider`, `text-effect`, `animated-group`, `border-beam`); the horizontal ones auto-mirror under RTL.
+- `src/components/sections/` - prebuilt bilingual marketing sections (hero, logo cloud, features, how-it-works, with/without, testimonials, pricing with monthly/annual toggle, FAQ, CTA, footer). Catalog and rebranding rules in the `landing-sections` skill; the landing page composes them.
 - `src/lib/email/send-mail.ts` - SMTP transactional email (Hostinger-ready). Logs to console in dev when unconfigured; throws in prod.
 - `src/config/plans.config.ts` - subscription tiers, prices, quotas, provider ids. Bilingual copy lives in `messages/*` under `pricing.plans.<id>` (test-enforced).
 - `src/lib/plans/get-user-plan.ts` - resolves a user's plan from `profiles.plan_id`.
@@ -40,7 +41,7 @@ Key differences already applied in this repo:
 
 ## Skills & commands
 
-Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supabase-handler`, `db-handler`, `plans-handler`, `email-handler`, `milestone-tracker` (visual build progress page for the user). Slash commands in `.claude/commands/`: `/yalla` (one-shot guided launch), `/new-page`, `/add-ui`, `/translate-audit`, `/ship-check`. Prefer these workflows over improvising.
+Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supabase-handler`, `db-handler`, `plans-handler`, `email-handler`, `milestone-tracker` (visual build progress page for the user), `landing-sections` (marketing section catalog and rebranding). Slash commands in `.claude/commands/`: `/yalla` (one-shot guided launch), `/new-page`, `/add-ui`, `/translate-audit`, `/ship-check`. Prefer these workflows over improvising.
 
 ## Hard rules
 
@@ -48,7 +49,7 @@ Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supab
 2. **Every string in both locales.** When you add a message key to `en.json`, add it to `ar.json` in the same edit. The parity test in `src/tests/messages-parity.test.ts` fails otherwise. Write real Arabic, not transliteration.
 3. **New user-facing pages live under `src/app/[locale]/...`** so they get both languages. Only non-localized infrastructure (auth callback, API routes, webhooks) lives outside `[locale]`.
 4. **Protected pages** go in `(app)/app/` - the proxy guards them automatically.
-5. **Verify before done.** A task is complete only when `pnpm verify` passes and, if behavior changed, you confirmed it in the browser (`pnpm dev`, check both `/ar` and `/en`).
+5. **Stay green between steps.** Run `pnpm verify` after every step of a multi-step task, not only at the end; never start the next step (or mark a milestone done) on a failing build. A task is complete only when `pnpm verify` passes and, if behavior changed, you confirmed it in the browser (`pnpm dev`, check both `/ar` and `/en`).
 6. **No em or en dashes, ever.** Not in code, comments, docs, commit messages, or UI copy in any language. Use a comma, colon, period, parentheses, or a plain hyphen. Enforced by `src/tests/no-em-dash.test.ts`.
 7. **Secrets never transit the chat, in either direction.** Never ask the user to paste keys, tokens, or passwords into the conversation, and never echo values from `.env.local` back. The user types secrets into `.env.local` themselves (open the file for them and tell them which value goes on which line); you confirm by running the app, not by reading values.
 8. **Multi-phase builds get a milestone checklist.** Use the `milestone-tracker` skill: create `docs/build-progress.md` at kickoff, check items off the moment each milestone truly finishes, and show the updated checklist to the user every time. After each milestone, offer the user a review: check the new code for bugs and confirm the behavior matches what they asked for, and fix anything found before the next milestone starts.

@@ -39,10 +39,109 @@
     "error": "Something went wrong. Please try again.",
     "notConfigured": "Waitlist is not active yet - Supabase is not configured."
   },
+  "sections": {
+    "logoCloud": {
+      "title": "Trusted by builders across the region",
+      "brands": [
+        "Riyadh Ventures",
+        "Cairo Labs",
+        "Dubai Stack",
+        "Amman Cloud",
+        "Casablanca Apps",
+        "Doha Digital"
+      ]
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "subtitle": "From clone to launch in three steps.",
+      "steps": [
+        {
+          "title": "Brand it",
+          "description": "One config file and your messages: name, tagline, and copy in both languages."
+        },
+        {
+          "title": "Connect your database",
+          "description": "Plug in Supabase, run the migrations, and sign-in just works."
+        },
+        {
+          "title": "Ship it",
+          "description": "The built-in ship check verifies both languages, the build, and your environment before you go live."
+        }
+      ]
+    },
+    "withWithout": {
+      "title": "The difference is day one",
+      "withoutTitle": "Without Yalla Kit",
+      "withTitle": "With Yalla Kit",
+      "without": [
+        "Weeks wiring auth, i18n, and RTL by hand",
+        "Arabic added later, layout breaks everywhere",
+        "Copy hardcoded in components",
+        "No tests guarding the basics"
+      ],
+      "with": [
+        "Auth, i18n, and RTL working from the first commit",
+        "Arabic-first layout that mirrors correctly",
+        "Every string in both languages, test-enforced",
+        "A verify command that keeps the build green"
+      ]
+    },
+    "testimonials": {
+      "title": "Loved by founders",
+      "subtitle": "What builders say after shipping on it.",
+      "items": [
+        {
+          "quote": "I launched my MVP in a weekend, in both Arabic and English. The RTL layout just worked.",
+          "name": "Sara A.",
+          "role": "Founder, Jeddah"
+        },
+        {
+          "quote": "The agent docs are the real magic. My AI assistant built a full feature without breaking a single test.",
+          "name": "Omar K.",
+          "role": "Indie hacker, Cairo"
+        },
+        {
+          "quote": "First boilerplate I've used where Arabic was not an afterthought. The parity test saved us twice already.",
+          "name": "Lina M.",
+          "role": "CTO, Amman"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "subtitle": "Everything you might want to know before starting.",
+      "items": [
+        {
+          "question": "Do I need to know how to code?",
+          "answer": "No. The kit is built for AI agents: describe what you want and the agent builds it, keeping the tests green."
+        },
+        {
+          "question": "Is Arabic really first-class?",
+          "answer": "Yes. Every page ships in Arabic and English, the layout mirrors correctly in RTL, and a test fails the build if a translation is missing."
+        },
+        {
+          "question": "What do I need to launch?",
+          "answer": "A free Supabase account for the database and sign-in, plus any hosting that runs Next.js. The guided launch walks you through both."
+        },
+        {
+          "question": "Can I change the pricing plans?",
+          "answer": "Yes. Plans live in one typed config file with bilingual copy in the messages, so changing tiers is a five-minute edit."
+        }
+      ]
+    },
+    "footer": {
+      "tagline": "Launch your SaaS in Arabic and English.",
+      "rights": "All rights reserved."
+    }
+  },
   "pricing": {
     "title": "Simple, honest pricing",
     "subtitle": "Start free, upgrade when you grow. Cancel anytime.",
     "perMonth": "/month",
+    "perYear": "/year",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "annualNote": "2 months free",
     "free": "Free",
     "popular": "Most popular",
     "plans": {

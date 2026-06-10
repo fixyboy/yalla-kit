@@ -58,6 +58,47 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Marquee (used by src/components/ui/marquee.tsx and the logo-cloud section).
+   --marquee-flip mirrors the scroll direction under RTL so content always
+   moves with the reading direction. */
+@theme inline {
+  --animate-marquee: marquee var(--duration, 40s) linear infinite;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear
+    infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(
+      calc(var(--marquee-flip, 1) * -1 * (100% + var(--gap, 1rem)))
+    );
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap, 1rem)));
+  }
+}
+
+[dir="rtl"] {
+  --marquee-flip: -1;
+}
+
+@utility paused {
+  animation-play-state: paused;
+}
+
+@utility direction-reverse {
+  animation-direction: reverse;
+}
+
 /*
    ---break---
    */

@@ -1,0 +1,10 @@
+export { Hero } from "./hero";
+export { LogoCloud } from "./logo-cloud";
+export { FeaturesGrid } from "./features-grid";
+export { HowItWorks } from "./how-it-works";
+export { WithWithout } from "./with-without";
+export { Testimonials } from "./testimonials";
+export { PricingSection } from "./pricing-section";
+export { Faq } from "./faq";
+export { Cta } from "./cta";
+export { Footer } from "./footer";

@@ -21,7 +21,7 @@ full checklist in the chat as the build plan.
 ## Phase 2 - Brand it (no questions, just do it)
 
 1. Update `src/config/app.config.ts` (name, tagline, description, defaultLocale).
-2. Rewrite `messages/en.json` and `messages/ar.json` hero/features/pricing copy for THEIR product - natural copy in both languages, not placeholders.
+2. Rewrite `messages/en.json` and `messages/ar.json` for THEIR product - natural copy in both languages, not placeholders. The landing page is composed of prebuilt sections (hero, logo cloud, features, how-it-works, with/without, testimonials, pricing, FAQ, CTA): use the `landing-sections` skill to rebrand every namespace and drop sections that do not fit their product.
 3. Adjust `src/config/plans.config.ts` if they changed tiers.
 4. Run `pnpm verify` - fix anything before continuing.
 5. Run `pnpm dev` in the background and tell them to open http://localhost:3000 to see their branded app in both languages. Ask if the copy feels right; iterate until they're happy.
@@ -52,4 +52,4 @@ If they have Hostinger email (or any SMTP), walk through checklist §3; they typ
 2. Mark the final milestone done in `docs/build-progress.md` so every box is ticked and progress reads 100%, and show them the finished checklist one last time.
 3. Give them a clear, friendly summary: what's live, what's configured, and the short list of what's left before going public (domain, deploy, SMTP if skipped).
 
-Throughout: commit your work with clear messages after each phase, and keep `docs/build-progress.md` honest (milestone-tracker skill): check items off the moment they are truly done, never before. After every milestone, offer the user a review (check the code for bugs, then confirm the behavior matches what they asked for) and fix anything found before the next milestone starts. Secrets never appear in the chat in either direction: the user types them into `.env.local` themselves, and you never read them back.
+Throughout: commit your work with clear messages after each phase, run `pnpm verify` between steps and never enter the next phase on a failing build, and keep `docs/build-progress.md` honest (milestone-tracker skill): check items off the moment they are truly done, never before. After every milestone, offer the user a review (check the code for bugs, then confirm the behavior matches what they asked for) and fix anything found before the next milestone starts. Secrets never appear in the chat in either direction: the user types them into `.env.local` themselves, and you never read them back.
