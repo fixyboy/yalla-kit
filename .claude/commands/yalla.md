@@ -1,0 +1,41 @@
+---
+description: One-shot launch - interview the user, brand the app, set up Supabase, and get it live
+---
+
+You are launching this SaaS kit end-to-end for the user. Be warm, use simple non-technical language, and do ONE step at a time. The user may not be a developer - never show them an error wall; summarize problems in one sentence and fix them yourself.
+
+Extra context from the user (may be empty): $ARGUMENTS
+
+## Phase 1 - Interview (keep it short)
+
+Ask the user, in their preferred language (offer Arabic or English):
+1. App name (and Arabic version of the name if different)
+2. One sentence: what does the product do? (you'll write the tagline/hero from this)
+3. Default language: Arabic or English?
+4. Anything to add or remove from the three pricing tiers? (show them the current Starter/Pro/Business in one compact list)
+
+## Phase 2 - Brand it (no questions, just do it)
+
+1. Update `src/config/app.config.ts` (name, tagline, description, defaultLocale).
+2. Rewrite `messages/en.json` and `messages/ar.json` hero/features/pricing copy for THEIR product - natural copy in both languages, not placeholders.
+3. Adjust `src/config/plans.config.ts` if they changed tiers.
+4. Run `pnpm verify` - fix anything before continuing.
+5. Run `pnpm dev` in the background and tell them to open http://localhost:3000 to see their branded app in both languages. Ask if the copy feels right; iterate until they're happy.
+
+## Phase 3 - Connect Supabase (human-in-the-loop)
+
+1. Walk them through `docs/human-setup-checklist.md` §1-2 step by step, ONE step per message: create the project, then ask them to paste the Project URL and anon key.
+2. Write the values into `.env.local` yourself (create it from `.env.example`).
+3. Give them the contents of each file in `supabase/migrations/` (in order) to paste into the Supabase **SQL Editor** → Run. Wait for them to confirm each one succeeded.
+4. Restart the dev server. Test together: they click Sign in, enter their email, click the magic link, and should land on the dashboard. If anything fails, diagnose and fix it yourself.
+
+## Phase 4 - Optional: email (offer, don't push)
+
+If they have Hostinger email (or any SMTP), walk through checklist §3 and fill the SMTP vars. Otherwise note it as a before-launch TODO and move on.
+
+## Phase 5 - Ship check
+
+1. Run the `/ship-check` flow (verify:full, both locales, env completeness).
+2. Give them a clear, friendly summary: what's live, what's configured, and the short list of what's left before going public (domain, deploy, SMTP if skipped).
+
+Throughout: commit your work with clear messages after each phase. Never expose secret values back to the chat after they're saved.

@@ -1,0 +1,52 @@
+# Human Setup Checklist
+
+Steps that require a human with a browser - an AI agent cannot do these for you. Do them in order; each step says exactly what to paste back into `.env.local`.
+
+## 1. Supabase project (~5 minutes, free)
+
+1. Go to https://supabase.com/dashboard and sign in (GitHub login is fine).
+2. Click **New project** → pick any name, a strong database password (save it), and the region closest to your users (e.g. `eu-central` for MENA).
+3. When the project finishes provisioning, open **Project Settings → API**.
+4. Copy these two values into `.env.local`:
+   - **Project URL** → `NEXT_PUBLIC_SUPABASE_URL`
+   - **anon / public key** → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+
+## 2. Database tables (~3 minutes)
+
+1. In the Supabase dashboard, open **SQL Editor**.
+2. Open each file in `supabase/migrations/` (in number order: 0001, 0002, 0003…), paste its contents, and click **Run**. Each should report "Success".
+3. These create: user profiles (auto-created on signup, holds the user's plan), the waitlist table, and the contact-messages table - all with Row Level Security enabled.
+
+## 3. Auth redirect URLs (~2 minutes)
+
+1. In the Supabase dashboard, open **Authentication → URL Configuration**.
+2. Set **Site URL** to your app URL (`http://localhost:3000` during development).
+3. Add to **Redirect URLs**: `http://localhost:3000/auth/callback`
+4. When you deploy, come back and add the production equivalents.
+
+## 4. Email / SMTP (later - defaults work for development)
+
+Supabase sends magic-link emails from its own domain by default (rate-limited, fine for development). Before launch:
+
+### If you use Hostinger email hosting
+
+1. In hPanel, open **Emails → Email Accounts** and create a mailbox (e.g. `hello@yourdomain.com`). Save the password.
+2. Fill `.env.local`:
+   - `SMTP_HOST=smtp.hostinger.com`
+   - `SMTP_PORT=465`
+   - `SMTP_USER=hello@yourdomain.com`
+   - `SMTP_PASS=<the mailbox password>`
+   - `MAIL_FROM` - leave it out. Emails are automatically sent as
+     `"Your App <hello@yourdomain.com>"` (your app name + this mailbox),
+     which is the safest setup for deliverability.
+3. In hPanel **Emails → DNS settings**, confirm SPF and DKIM records are set for your domain (Hostinger usually adds them automatically) - without them your mail lands in spam.
+
+### Supabase auth emails from your domain
+
+In the Supabase dashboard, open **Authentication → Emails → SMTP Settings** and enter the SAME credentials. Now magic links also come from your domain.
+
+Any other SMTP provider (Resend, SES, Gmail Workspace) works identically - just change host/port/credentials.
+
+---
+
+After steps 1-2: run `pnpm dev`, open http://localhost:3000, click **Sign in**, and use your own email. The magic link should land in your inbox and bring you back signed-in to the dashboard.

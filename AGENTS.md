@@ -1,0 +1,64 @@
+# Yalla Kit - Agent Runbook
+
+An agent-first, Arabic-first SaaS boilerplate: Next.js 16 (App Router) + Supabase + next-intl + Tailwind v4. This file is the contract for any AI agent working in this repo.
+
+<!-- BEGIN:nextjs-agent-rules -->
+## ⚠️ This is NOT the Next.js you know
+
+This version has breaking changes - APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+<!-- END:nextjs-agent-rules -->
+
+Key differences already applied in this repo:
+
+- `src/proxy.ts` replaces `middleware.ts` (the exported function is named `proxy`).
+- `params` in layouts/pages is a **Promise** - always `await params`.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| `pnpm dev` | Dev server at http://localhost:3000 |
+| `pnpm verify` | Lint + typecheck + tests. **Run after every change. Never finish a task with `verify` failing.** |
+| `pnpm verify:full` | `verify` + production build (run before commits that touch config/routing) |
+| `pnpm test` | Vitest only |
+
+## Architecture
+
+- `src/config/app.config.ts` - single source of truth for app name, locales, RTL list. Brand/locale changes happen HERE, never inline.
+- `src/lib/env.ts` - all env access goes through this (Zod-validated, lazy, helpful errors). Never read `process.env` directly elsewhere.
+- `src/i18n/` - next-intl routing/request config. Import `Link`, `redirect`, `usePathname`, `useRouter` from `@/i18n/navigation`, NEVER from `next/link` / `next/navigation`.
+- `src/lib/supabase/` - `client.ts` (browser), `server.ts` (RSC/route handlers), `proxy-session.ts` (session refresh + route guard).
+- `src/proxy.ts` - i18n locale resolution → Supabase session refresh → `/{locale}/app` protection.
+- `src/app/[locale]/(website)/` - public marketing pages. `(auth)/` - sign-in. `(app)/app/` - protected product pages.
+- `src/components/ui/` - shadcn/ui components, generated with the RTL preset. Add more via `pnpm dlx shadcn@latest add <name> -y` (or the `/add-ui` command). Radix direction is wired in `src/components/providers.tsx`.
+- `src/lib/email/send-mail.ts` - SMTP transactional email (Hostinger-ready). Logs to console in dev when unconfigured; throws in prod.
+- `src/config/plans.config.ts` - subscription tiers, prices, quotas, provider ids. Bilingual copy lives in `messages/*` under `pricing.plans.<id>` (test-enforced).
+- `src/lib/plans/get-user-plan.ts` - resolves a user's plan from `profiles.plan_id`.
+- `supabase/migrations/*.sql` - numbered, append-only schema with RLS. Applied by the human via SQL Editor (see db-handler skill).
+- `src/app/api/{waitlist,contact}/route.ts` - public insert endpoints, Zod-validated (`src/lib/validations.ts`).
+- `messages/{en,ar}.json` - ALL user-facing strings. Hardcoded UI strings are a bug.
+
+## Skills & commands
+
+Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supabase-handler`, `db-handler`, `plans-handler`, `email-handler`. Slash commands in `.claude/commands/`: `/yalla` (one-shot guided launch), `/new-page`, `/add-ui`, `/translate-audit`, `/ship-check`. Prefer these workflows over improvising.
+
+## Hard rules
+
+1. **RTL-safe classes only.** Use `ms-`/`me-`, `ps-`/`pe-`, `start-`/`end-`, `text-start`/`text-end`, `rounded-s-`/`rounded-e-`, `border-s-`/`border-e-`. ESLint enforces this (`no-restricted-syntax`); do not disable the rule - fix the class.
+2. **Every string in both locales.** When you add a message key to `en.json`, add it to `ar.json` in the same edit. The parity test in `src/tests/messages-parity.test.ts` fails otherwise. Write real Arabic, not transliteration.
+3. **New user-facing pages live under `src/app/[locale]/...`** so they get both languages. Only non-localized infrastructure (auth callback, API routes, webhooks) lives outside `[locale]`.
+4. **Protected pages** go in `(app)/app/` - the proxy guards them automatically.
+5. **Verify before done.** A task is complete only when `pnpm verify` passes and, if behavior changed, you confirmed it in the browser (`pnpm dev`, check both `/ar` and `/en`).
+6. **No em or en dashes, ever.** Not in code, comments, docs, commit messages, or UI copy in any language. Use a comma, colon, period, parentheses, or a plain hyphen. Enforced by `src/tests/no-em-dash.test.ts`.
+
+## Human-in-the-loop
+
+Some steps need a human with a browser (account creation, dashboards, DNS). When you hit one, STOP and give the user a precise checklist of what to do and what value to paste back. The standing list is in `docs/human-setup-checklist.md`.
+
+## Adding a feature - checklist
+
+1. Add strings to `messages/en.json` AND `messages/ar.json`.
+2. Build the page/component under `src/app/[locale]/...` with logical (RTL-safe) classes.
+3. New config? Extend `app.config.ts` (typed) or `.env.example` + `src/lib/env.ts`.
+4. Add/extend a test if logic is involved.
+5. `pnpm verify`, then check both locales in the browser.

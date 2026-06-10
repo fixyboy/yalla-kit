@@ -1,0 +1,110 @@
+{
+  "common": {
+    "appName": "Yalla Kit",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "dashboard": "Dashboard",
+    "home": "Home",
+    "pricing": "Pricing",
+    "contact": "Contact"
+  },
+  "home": {
+    "heroTitle": "Launch your SaaS in Arabic and English",
+    "heroSubtitle": "An agent-first boilerplate built on Next.js and Supabase. RTL-first design, bilingual from the first commit, verified by tests.",
+    "cta": "Get started",
+    "secondaryCta": "View pricing",
+    "features": {
+      "title": "What's inside",
+      "i18n": {
+        "title": "Arabic-first i18n",
+        "description": "Every page ships in Arabic and English with full RTL support - not as an afterthought, but as the foundation."
+      },
+      "auth": {
+        "title": "Supabase auth",
+        "description": "Magic-link sign-in, protected routes, and session handling wired in and ready to extend."
+      },
+      "agent": {
+        "title": "Agent-first",
+        "description": "Machine-readable docs, a single typed config, and a verification harness so AI agents can build on it safely."
+      }
+    }
+  },
+  "waitlist": {
+    "title": "Be the first to know",
+    "subtitle": "Join the waitlist and we'll email you when we launch.",
+    "emailPlaceholder": "you@example.com",
+    "submit": "Join the waitlist",
+    "sending": "Joining…",
+    "success": "You're on the list! We'll be in touch.",
+    "error": "Something went wrong. Please try again.",
+    "notConfigured": "Waitlist is not active yet - Supabase is not configured."
+  },
+  "pricing": {
+    "title": "Simple, honest pricing",
+    "subtitle": "Start free, upgrade when you grow. Cancel anytime.",
+    "perMonth": "/month",
+    "free": "Free",
+    "popular": "Most popular",
+    "plans": {
+      "free": {
+        "name": "Starter",
+        "description": "Everything you need to try it out.",
+        "features": ["1 project", "1 team member", "Community support"],
+        "cta": "Start for free"
+      },
+      "pro": {
+        "name": "Pro",
+        "description": "For founders building a real product.",
+        "features": [
+          "10 projects",
+          "5 team members",
+          "Priority support",
+          "All Pro features"
+        ],
+        "cta": "Go Pro"
+      },
+      "business": {
+        "name": "Business",
+        "description": "For teams that need room to grow.",
+        "features": [
+          "100 projects",
+          "25 team members",
+          "Dedicated support",
+          "Everything in Pro"
+        ],
+        "cta": "Choose Business"
+      }
+    }
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "Questions, feedback, or partnership ideas - we read everything.",
+    "nameLabel": "Your name",
+    "emailLabel": "Email address",
+    "messageLabel": "Message",
+    "messagePlaceholder": "How can we help?",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Message sent! We'll get back to you soon.",
+    "error": "Something went wrong. Please try again.",
+    "notConfigured": "Contact form is not active yet - Supabase is not configured."
+  },
+  "auth": {
+    "signInTitle": "Sign in to your account",
+    "signInSubtitle": "We'll email you a magic link - no password needed.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "submit": "Send magic link",
+    "sending": "Sending…",
+    "checkInbox": "Check your inbox! We sent you a sign-in link.",
+    "error": "Something went wrong. Please try again.",
+    "notConfigured": "Supabase is not configured yet. Copy .env.example to .env.local and fill in your project keys."
+  },
+  "app": {
+    "title": "Dashboard",
+    "welcome": "Welcome back",
+    "signedInAs": "Signed in as {email}",
+    "planLabel": "Your plan",
+    "setupNotice": "Supabase is not configured yet, so authentication is disabled. Follow docs/human-setup-checklist.md to connect your project."
+  }
+}
