@@ -66,3 +66,5 @@ Creating the merchant account is human work: sign up (Polar, Paddle, Lemon Squee
 ---
 
 After steps 1-2: run `pnpm dev`, open http://localhost:3000, click **Sign in**, and use your own email. The magic link should land in your inbox and bring you back signed-in to the dashboard.
+
+When you are ready to go live, follow `docs/deployment.md` (includes the Hostinger managed Node.js guide and its known gotchas).

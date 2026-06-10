@@ -1,3 +1,11 @@
+# This list is duplicated in package.json under the "pnpm" key, on purpose.
+# Hostinger's builder never reads pnpm-workspace.yaml (it installs from
+# package.json + pnpm-lock.yaml only), so the package.json copy is what
+# saves deploys from ERR_PNPM_IGNORED_BUILDS. This copy covers local
+# installs. Keep both lists identical. See docs/deployment.md.
+# Skipping these build scripts is safe: all four ship prebuilt binaries.
 ignoredBuiltDependencies:
+  - "@parcel/watcher"
+  - "@swc/core"
   - sharp
   - unrs-resolver

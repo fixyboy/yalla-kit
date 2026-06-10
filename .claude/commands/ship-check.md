@@ -11,4 +11,4 @@ Run the full pre-launch check and report a GO / NO-GO verdict:
 5. Legal: `/privacy` and `/terms` render in both locales, and the footer links to them. Remind the user in plain words: the shipped text is a template, they must read it and adapt it to their product (ideally with a lawyer) before going public.
 6. If the user asked for the WhatsApp button: `appConfig.contact.whatsapp` is set and the floating button opens the right wa.me link. If Google sign-in was configured: the button shows and completes a sign-in.
 7. Grep for leftover TODO/FIXME/console.log in `src/` and list them.
-8. Summarize: what passed, what failed, and the exact remaining steps before launch (including any human-in-the-loop items from docs/human-setup-checklist.md).
+8. Summarize: what passed, what failed, and the exact remaining steps before launch (including any human-in-the-loop items from docs/human-setup-checklist.md, and point them to docs/deployment.md for going live; it covers the Hostinger gotchas).
