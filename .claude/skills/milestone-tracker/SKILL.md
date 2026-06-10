@@ -68,6 +68,27 @@ sees what just got checked off, and say in one warm sentence what was finished. 
 last milestone is done, every box must be `[x]` and the progress line reads 100%; celebrate
 briefly and tell them the project is ready.
 
+### 4. Offer a review (after every milestone)
+
+Right after showing the updated checklist, ask the user one simple question:
+"Want me to review this milestone before we move on? I will check the code for bugs and
+make sure everything works the way you asked."
+
+If they say yes, do two passes and report back in plain, non-technical language:
+
+1. **Code review (bugs).** Re-read every file this milestone touched and hunt for real
+   bugs: broken imports, wrong conditions, missing awaits, unhandled errors, hardcoded
+   strings, RTL violations. Fix everything you find yourself, then run `pnpm verify`
+   again and, if behavior changed, recheck in the browser.
+2. **Logic review (is everything okay).** Compare what was built against what the user
+   asked for. Describe the behavior in one short paragraph ("when a visitor clicks X,
+   Y happens") and ask if that matches what they wanted. If it does not, adjust it now,
+   before the next milestone starts.
+
+When the review is clean, or the fixes are done and verified, say so in one sentence and
+move on. If they say no to the review, just continue to the next milestone. Either way,
+anything the review changed must keep `docs/build-progress.md` honest.
+
 ## Hard rules
 
 - Plain markdown only. No HTML files, no extra pages, no scripts.

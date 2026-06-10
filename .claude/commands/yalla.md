@@ -26,6 +26,7 @@ full checklist in the chat as the build plan.
 4. Run `pnpm verify` - fix anything before continuing.
 5. Run `pnpm dev` in the background and tell them to open http://localhost:3000 to see their branded app in both languages. Ask if the copy feels right; iterate until they're happy.
 6. Mark the "Brand it" milestone done in `docs/build-progress.md` (milestone-tracker skill) and show them the updated checklist.
+7. Offer the milestone review (milestone-tracker skill, step 4): ask if they want you to check this milestone for code bugs and confirm everything behaves the way they asked. If yes, do both passes and fix anything you find before starting Phase 3.
 
 ## Phase 3 - Connect Supabase (human-in-the-loop)
 
@@ -39,10 +40,11 @@ full checklist in the chat as the build plan.
 3. Give them the contents of each file in `supabase/migrations/` (in order) to paste into the Supabase **SQL Editor** → Run. Wait for them to confirm each one succeeded.
 4. Restart the dev server. Test together: they click Sign in, enter their email, click the magic link, and should land on the dashboard. If anything fails, diagnose and fix it yourself.
 5. Mark the milestone done in `docs/build-progress.md` and show them the updated checklist.
+6. Offer the milestone review again (bugs pass + "does sign-in behave the way you expected?"). Fix anything found before moving on.
 
 ## Phase 4 - Optional: email (offer, don't push)
 
-If they have Hostinger email (or any SMTP), walk through checklist §3; they type the SMTP values into `.env.local` themselves (same rule: no secrets in the chat). Otherwise note it as a before-launch TODO and move on. Either way, update the email milestone in `docs/build-progress.md` and show the checklist.
+If they have Hostinger email (or any SMTP), walk through checklist §3; they type the SMTP values into `.env.local` themselves (same rule: no secrets in the chat). Otherwise note it as a before-launch TODO and move on. Either way, update the email milestone in `docs/build-progress.md`, show the checklist, and offer the milestone review (skip the bugs pass if no code changed; the logic question "did the test email arrive and look right?" still counts).
 
 ## Phase 5 - Ship check
 
@@ -50,4 +52,4 @@ If they have Hostinger email (or any SMTP), walk through checklist §3; they typ
 2. Mark the final milestone done in `docs/build-progress.md` so every box is ticked and progress reads 100%, and show them the finished checklist one last time.
 3. Give them a clear, friendly summary: what's live, what's configured, and the short list of what's left before going public (domain, deploy, SMTP if skipped).
 
-Throughout: commit your work with clear messages after each phase, and keep `docs/build-progress.md` honest (milestone-tracker skill): check items off the moment they are truly done, never before. Secrets never appear in the chat in either direction: the user types them into `.env.local` themselves, and you never read them back.
+Throughout: commit your work with clear messages after each phase, and keep `docs/build-progress.md` honest (milestone-tracker skill): check items off the moment they are truly done, never before. After every milestone, offer the user a review (check the code for bugs, then confirm the behavior matches what they asked for) and fix anything found before the next milestone starts. Secrets never appear in the chat in either direction: the user types them into `.env.local` themselves, and you never read them back.

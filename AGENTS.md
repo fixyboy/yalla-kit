@@ -51,7 +51,7 @@ Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supab
 5. **Verify before done.** A task is complete only when `pnpm verify` passes and, if behavior changed, you confirmed it in the browser (`pnpm dev`, check both `/ar` and `/en`).
 6. **No em or en dashes, ever.** Not in code, comments, docs, commit messages, or UI copy in any language. Use a comma, colon, period, parentheses, or a plain hyphen. Enforced by `src/tests/no-em-dash.test.ts`.
 7. **Secrets never transit the chat, in either direction.** Never ask the user to paste keys, tokens, or passwords into the conversation, and never echo values from `.env.local` back. The user types secrets into `.env.local` themselves (open the file for them and tell them which value goes on which line); you confirm by running the app, not by reading values.
-8. **Multi-phase builds get a milestone checklist.** Use the `milestone-tracker` skill: create `docs/build-progress.md` at kickoff, check items off the moment each milestone truly finishes, and show the updated checklist to the user every time.
+8. **Multi-phase builds get a milestone checklist.** Use the `milestone-tracker` skill: create `docs/build-progress.md` at kickoff, check items off the moment each milestone truly finishes, and show the updated checklist to the user every time. After each milestone, offer the user a review: check the new code for bugs and confirm the behavior matches what they asked for, and fix anything found before the next milestone starts.
 
 ## Human-in-the-loop
 
