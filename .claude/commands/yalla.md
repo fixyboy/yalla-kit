@@ -14,6 +14,10 @@ Ask the user, in their preferred language (offer Arabic or English):
 3. Default language: Arabic or English?
 4. Anything to add or remove from the three pricing tiers? (show them the current Starter/Pro/Business in one compact list)
 
+Then use the `milestone-tracker` skill: create `docs/build-progress.md` with one milestone
+per remaining phase (Brand it, Connect the database, Email, Ship check) and show them the
+full checklist in the chat as the build plan.
+
 ## Phase 2 - Brand it (no questions, just do it)
 
 1. Update `src/config/app.config.ts` (name, tagline, description, defaultLocale).
@@ -21,21 +25,29 @@ Ask the user, in their preferred language (offer Arabic or English):
 3. Adjust `src/config/plans.config.ts` if they changed tiers.
 4. Run `pnpm verify` - fix anything before continuing.
 5. Run `pnpm dev` in the background and tell them to open http://localhost:3000 to see their branded app in both languages. Ask if the copy feels right; iterate until they're happy.
+6. Mark the "Brand it" milestone done in `docs/build-progress.md` (milestone-tracker skill) and show them the updated checklist.
 
 ## Phase 3 - Connect Supabase (human-in-the-loop)
 
-1. Walk them through `docs/human-setup-checklist.md` §1-2 step by step, ONE step per message: create the project, then ask them to paste the Project URL and anon key.
-2. Write the values into `.env.local` yourself (create it from `.env.example`).
+1. Walk them through `docs/human-setup-checklist.md` §1-2 step by step, ONE step per message.
+2. **Secrets stay out of the chat.** Create `.env.local` from `.env.example` yourself, then
+   have THEM fill it in: open the file for them (`Start-Process .env.local` on Windows,
+   `open .env.local` on macOS) and tell them exactly which dashboard value goes on which
+   line. Never ask them to paste keys, URLs with tokens, or passwords into the chat, and
+   never echo values from `.env.local` back into the chat. When they say "done", verify by
+   running the app, not by reading values aloud.
 3. Give them the contents of each file in `supabase/migrations/` (in order) to paste into the Supabase **SQL Editor** → Run. Wait for them to confirm each one succeeded.
 4. Restart the dev server. Test together: they click Sign in, enter their email, click the magic link, and should land on the dashboard. If anything fails, diagnose and fix it yourself.
+5. Mark the milestone done in `docs/build-progress.md` and show them the updated checklist.
 
 ## Phase 4 - Optional: email (offer, don't push)
 
-If they have Hostinger email (or any SMTP), walk through checklist §3 and fill the SMTP vars. Otherwise note it as a before-launch TODO and move on.
+If they have Hostinger email (or any SMTP), walk through checklist §3; they type the SMTP values into `.env.local` themselves (same rule: no secrets in the chat). Otherwise note it as a before-launch TODO and move on. Either way, update the email milestone in `docs/build-progress.md` and show the checklist.
 
 ## Phase 5 - Ship check
 
 1. Run the `/ship-check` flow (verify:full, both locales, env completeness).
-2. Give them a clear, friendly summary: what's live, what's configured, and the short list of what's left before going public (domain, deploy, SMTP if skipped).
+2. Mark the final milestone done in `docs/build-progress.md` so every box is ticked and progress reads 100%, and show them the finished checklist one last time.
+3. Give them a clear, friendly summary: what's live, what's configured, and the short list of what's left before going public (domain, deploy, SMTP if skipped).
 
-Throughout: commit your work with clear messages after each phase. Never expose secret values back to the chat after they're saved.
+Throughout: commit your work with clear messages after each phase, and keep `docs/build-progress.md` honest (milestone-tracker skill): check items off the moment they are truly done, never before. Secrets never appear in the chat in either direction: the user types them into `.env.local` themselves, and you never read them back.

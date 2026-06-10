@@ -40,7 +40,7 @@ Key differences already applied in this repo:
 
 ## Skills & commands
 
-Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supabase-handler`, `db-handler`, `plans-handler`, `email-handler`. Slash commands in `.claude/commands/`: `/yalla` (one-shot guided launch), `/new-page`, `/add-ui`, `/translate-audit`, `/ship-check`. Prefer these workflows over improvising.
+Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supabase-handler`, `db-handler`, `plans-handler`, `email-handler`, `milestone-tracker` (visual build progress page for the user). Slash commands in `.claude/commands/`: `/yalla` (one-shot guided launch), `/new-page`, `/add-ui`, `/translate-audit`, `/ship-check`. Prefer these workflows over improvising.
 
 ## Hard rules
 
@@ -50,10 +50,12 @@ Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supab
 4. **Protected pages** go in `(app)/app/` - the proxy guards them automatically.
 5. **Verify before done.** A task is complete only when `pnpm verify` passes and, if behavior changed, you confirmed it in the browser (`pnpm dev`, check both `/ar` and `/en`).
 6. **No em or en dashes, ever.** Not in code, comments, docs, commit messages, or UI copy in any language. Use a comma, colon, period, parentheses, or a plain hyphen. Enforced by `src/tests/no-em-dash.test.ts`.
+7. **Secrets never transit the chat, in either direction.** Never ask the user to paste keys, tokens, or passwords into the conversation, and never echo values from `.env.local` back. The user types secrets into `.env.local` themselves (open the file for them and tell them which value goes on which line); you confirm by running the app, not by reading values.
+8. **Multi-phase builds get a milestone checklist.** Use the `milestone-tracker` skill: create `docs/build-progress.md` at kickoff, check items off the moment each milestone truly finishes, and show the updated checklist to the user every time.
 
 ## Human-in-the-loop
 
-Some steps need a human with a browser (account creation, dashboards, DNS). When you hit one, STOP and give the user a precise checklist of what to do and what value to paste back. The standing list is in `docs/human-setup-checklist.md`.
+Some steps need a human with a browser (account creation, dashboards, DNS). When you hit one, STOP and give the user a precise checklist of what to do. If a step produces a secret, the user puts it into `.env.local` themselves (hard rule 7); they only confirm "done" in the chat. The standing list is in `docs/human-setup-checklist.md`.
 
 ## Adding a feature - checklist
 

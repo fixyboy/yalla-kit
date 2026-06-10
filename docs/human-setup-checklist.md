@@ -2,6 +2,8 @@
 
 Steps that require a human with a browser - an AI agent cannot do these for you. Do them in order; each step says exactly what to paste back into `.env.local`.
 
+**Privacy rule: keys and passwords go straight from the dashboard into `.env.local`. Never paste them into the AI chat, and the agent will never ask you to.**
+
 ## 1. Supabase project (~5 minutes, free)
 
 1. Go to https://supabase.com/dashboard and sign in (GitHub login is fine).
