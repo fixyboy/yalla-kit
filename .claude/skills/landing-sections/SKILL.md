@@ -17,7 +17,7 @@ Each one reads its own message namespace; none take copy as props.
 | Component | Namespace | What it is | When to drop it |
 |---|---|---|---|
 | `Hero` | `home` | Animated title/subtitle + two CTA buttons | Never; every landing page needs it |
-| `LogoCloud` | `sections.logoCloud` | Auto-scrolling strip of brand names | No social proof yet and no plausible placeholder |
+| `LogoCloud` | `sections.logoCloud` | Auto-scrolling "built with" strip of real stack logos (SVG marks in `src/components/logos/`) | Keep as "built with" until the product has real customer logos, then swap the `stack` array in the component and reword the title |
 | `FeaturesGrid` | `home.features` | 3 feature cards with lucide icons (icon map inside the component) | Product has one feature; fold it into the hero |
 | `HowItWorks` | `sections.howItWorks` | Numbered steps | Product is self-explanatory |
 | `WithWithout` | `sections.withWithout` | Pain vs relief comparison columns | No clear "before" pain to contrast |

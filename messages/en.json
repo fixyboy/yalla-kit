@@ -41,15 +41,7 @@
   },
   "sections": {
     "logoCloud": {
-      "title": "Trusted by builders across the region",
-      "brands": [
-        "Riyadh Ventures",
-        "Cairo Labs",
-        "Dubai Stack",
-        "Amman Cloud",
-        "Casablanca Apps",
-        "Doha Digital"
-      ]
+      "title": "Built on technology you already trust"
     },
     "howItWorks": {
       "title": "How it works",
