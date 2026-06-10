@@ -1,11 +1,28 @@
-# This list is duplicated in package.json under the "pnpm" key, on purpose.
-# Hostinger's builder never reads pnpm-workspace.yaml (it installs from
-# package.json + pnpm-lock.yaml only), so the package.json copy is what
-# saves deploys from ERR_PNPM_IGNORED_BUILDS. This copy covers local
-# installs. Keep both lists identical. See docs/deployment.md.
-# Skipping these build scripts is safe: all four ship prebuilt binaries.
+# Build-script policy, declared in BOTH pnpm dialects because the config
+# language changed between major versions. Hostinger's build image runs
+# pnpm 11 via corepack; local machines may still run pnpm 10. Keep the two
+# lists identical. See docs/deployment.md.
+#
+# Do NOT add a packageManager field to package.json to pin pnpm: Hostinger
+# invokes pnpm through corepack, which refuses to switch versions and fails
+# the whole build if the pin differs from its own.
+
+# pnpm 11+ dialect (strictDepBuilds is on by default there).
+# false = reviewed, install scripts intentionally skipped.
+# Safe: all four packages ship prebuilt binaries.
+allowBuilds:
+  "@parcel/watcher": false
+  "@swc/core": false
+  sharp: false
+  unrs-resolver: false
+
+# pnpm 10 dialect (dead key in v11, tolerated and ignored there).
 ignoredBuiltDependencies:
   - "@parcel/watcher"
   - "@swc/core"
   - sharp
   - unrs-resolver
+
+# Hostinger fails builds when a dependency is less than 24h old
+# (ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION). This relaxes it to 60 minutes.
+minimumReleaseAge: 60

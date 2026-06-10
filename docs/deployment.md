@@ -14,48 +14,51 @@ Whatever the host, three things always need updating for production:
 
 ## Deploying to Hostinger (managed Node.js)
 
-Battle-tested notes from shipping aiarabicdev.com on Hostinger's managed Node.js
-hosting. Two gotchas WILL break your first deploy if you do not know them.
+Battle-tested notes from shipping yalla-kit sites on Hostinger's managed Node.js
+hosting. Know these before your first deploy.
 
-### Gotcha 1: Hostinger never reads pnpm-workspace.yaml
+### Know the build environment: pnpm 11 via corepack
 
-Hostinger's builder installs from `package.json` + `pnpm-lock.yaml` only. Any pnpm
-settings that live in `pnpm-workspace.yaml` are invisible during deploys.
+Hostinger's build image runs pnpm through corepack (currently pnpm 11.5.3 on
+Node 22). pnpm 11 changed the config language, and that drives everything below:
 
-That is why this kit declares its build-script policy in `package.json` under the
-`pnpm` key:
+- pnpm 11 no longer reads the `pnpm` field in `package.json` at all. Settings
+  live in `pnpm-workspace.yaml`.
+- The build-script settings were renamed: the policy is now `allowBuilds`
+  (a map of package name to true/false), and `strictDepBuilds` is ON by default,
+  so an unreviewed dependency with install scripts fails the install.
+- pnpm environment overrides now use the `pnpm_config_*` prefix, not
+  `npm_config_*`.
 
-```json
-"pnpm": {
-  "ignoredBuiltDependencies": ["@parcel/watcher", "@swc/core", "sharp", "unrs-resolver"]
-}
-```
+Do NOT add a `packageManager` field to `package.json` to pin pnpm. Corepack on
+Hostinger refuses to switch versions and fails the whole build if the pin
+differs from its own.
 
-Without it, the build fails with `ERR_PNPM_IGNORED_BUILDS` / "Failed to install
-dependencies". Skipping these scripts is safe: all four packages ship prebuilt
-binaries.
+This kit's `pnpm-workspace.yaml` declares the policy in both dialects
+(`allowBuilds` for pnpm 11, the legacy `ignoredBuiltDependencies` for pnpm 10)
+plus `minimumReleaseAge: 60`. This exact combination is verified: clean installs
+exit 0 on both pnpm 10.33 and pnpm 11.5.3. If you ever skip another package's
+install scripts, add it to BOTH lists.
 
-The same list is mirrored in `pnpm-workspace.yaml` for local installs, with a
-comment explaining why it exists in both places. If you ever add a package whose
-postinstall build you want to skip, add it to BOTH lists.
+### Error: ERR_PNPM_IGNORED_BUILDS / "Failed to install dependencies"
 
-### Gotcha 2: the 24 hour minimum package release age
+Means the build-script policy is missing or in the wrong dialect for the pnpm
+version doing the install. Fix: declare the policy in `pnpm-workspace.yaml` as
+above. Skipping the scripts for `@parcel/watcher`, `@swc/core`, `sharp`, and
+`unrs-resolver` is safe: all four ship prebuilt binaries.
 
-Hostinger enforces a minimum release age of 24 hours for npm packages. If any
-dependency in your lockfile (typically a fresh Next.js patch) was published less
-than 24 hours ago, the build fails with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`.
+### Error: ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION
 
-A `minimumReleaseAge` override in `pnpm-workspace.yaml` does NOT help on
-Hostinger; see gotcha 1, that file is never read. The remedy is one of:
+Hostinger fails builds when a dependency in the lockfile (typically a fresh
+Next.js patch) was published less than 24 hours ago. The kit's
+`minimumReleaseAge: 60` in `pnpm-workspace.yaml` relaxes this to 60 minutes.
+If it still triggers, either pin the previous version of the offending package
+(update `pnpm-lock.yaml` locally with `pnpm install`, commit, redeploy) or wait
+until the package is old enough and hit **Redeploy**.
 
-- Pin the previous version of the offending package in `package.json`, update
-  `pnpm-lock.yaml` locally (`pnpm install`), commit, and redeploy.
-- Or simply wait until the package is 24 hours old and hit **Redeploy**. Nothing
-  else needs to change.
+### If the domain shows a PHP placeholder after a green deploy
 
-### If the domain shows a PHP placeholder after deploy
-
-If your domain serves a PHP/LiteSpeed placeholder page instead of the app, open
-hPanel → **Websites** and look for a duplicate entry of the same domain: one PHP,
-one Node.js. Delete the PHP one. The Node.js deployment then takes over the
-domain.
+If your domain serves a PHP/LiteSpeed placeholder page instead of the app, the
+cause is usually a duplicate website entry for the same domain in hPanel
+(one PHP, one Node.js). Open hPanel → **Websites** and delete the PHP one. The
+Node.js deployment then takes over the domain.

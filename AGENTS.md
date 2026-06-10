@@ -13,6 +13,10 @@ Key differences already applied in this repo:
 - `src/proxy.ts` replaces `middleware.ts` (the exported function is named `proxy`).
 - `params` in layouts/pages is a **Promise** - always `await params`.
 
+## ⚠️ Tooling config dialects change between major versions
+
+The same applies to build tooling: pnpm 10 vs 11 is a live example (the `pnpm` field in `package.json` is dead in v11, `ignoredBuiltDependencies` became `allowBuilds`, `strictDepBuilds` defaults on, env overrides moved from `npm_config_*` to `pnpm_config_*`). When debugging a build or deploy failure, FIRST identify the actual tool version running in that environment (error messages usually reveal it), THEN verify setting names against the live docs (for pnpm: https://pnpm.io/settings) instead of trusting remembered syntax. See `docs/deployment.md` and `pnpm-workspace.yaml` for how this repo handles it.
+
 ## Commands
 
 | Command | Purpose |
