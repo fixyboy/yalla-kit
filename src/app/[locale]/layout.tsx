@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Geist, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { appConfig, isRtl } from "@/config/app.config";
+import { getAppUrl } from "@/lib/env";
 import { Providers } from "@/components/providers";
+import { WhatsappFloat } from "@/components/whatsapp-float";
 import "../globals.css";
 
 const latin = Geist({
@@ -19,10 +21,45 @@ const arabic = IBM_Plex_Sans_Arabic({
   variable: "--font-arabic",
 });
 
-export const metadata: Metadata = {
-  title: appConfig.name,
-  description: appConfig.description,
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+
+  return {
+    metadataBase: new URL(getAppUrl()),
+    title: {
+      default: t("title"),
+      template: `%s | ${appConfig.name}`,
+    },
+    description: t("description"),
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        ...Object.fromEntries(
+          appConfig.i18n.locales.map((l) => [l, `/${l}`])
+        ),
+        "x-default": `/${appConfig.i18n.defaultLocale}`,
+      },
+    },
+    openGraph: {
+      type: "website",
+      siteName: appConfig.name,
+      locale,
+      url: `/${locale}`,
+      title: t("title"),
+      description: t("description"),
+    },
+    twitter: {
+      card: "summary",
+      title: t("title"),
+      description: t("description"),
+    },
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -51,7 +88,10 @@ export default async function LocaleLayout({
     >
       <body className="min-h-dvh bg-background text-foreground">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Providers dir={dir}>{children}</Providers>
+          <Providers dir={dir}>
+            {children}
+            <WhatsappFloat />
+          </Providers>
         </NextIntlClientProvider>
       </body>
     </html>

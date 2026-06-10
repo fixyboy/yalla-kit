@@ -37,11 +37,16 @@ Key differences already applied in this repo:
 - `src/lib/plans/get-user-plan.ts` - resolves a user's plan from `profiles.plan_id`.
 - `supabase/migrations/*.sql` - numbered, append-only schema with RLS. Applied by the human via SQL Editor (see db-handler skill).
 - `src/app/api/{waitlist,contact}/route.ts` - public insert endpoints, Zod-validated (`src/lib/validations.ts`).
+- `src/app/[locale]/(website)/{privacy,terms}/` - legal pages rendered by `src/components/legal-page.tsx` from `legal.*` in messages. TEMPLATE text: the user must review it before launch (ship-check reminds them).
+- `src/app/{sitemap,robots}.ts` - localized sitemap with hreflang alternates + robots (blocks `/app`). Add new public routes to `sitemap.ts`. Per-locale metadata lives in `src/app/[locale]/layout.tsx` (`meta.*` in messages).
+- `src/components/whatsapp-float.tsx` - floating WhatsApp button, shown only when `appConfig.contact.whatsapp` is set (offered during /yalla).
+- `src/app/[locale]/(app)/app/settings/` - account settings (email, plan, language, sign out).
+- Google sign-in: button gated by `appConfig.auth.googleEnabled`; setup steps in `docs/human-setup-checklist.md` §5.
 - `messages/{en,ar}.json` - ALL user-facing strings. Hardcoded UI strings are a bug.
 
 ## Skills & commands
 
-Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supabase-handler`, `db-handler`, `plans-handler`, `email-handler`, `milestone-tracker` (visual build progress page for the user), `landing-sections` (marketing section catalog and rebranding). Slash commands in `.claude/commands/`: `/yalla` (one-shot guided launch), `/new-page`, `/add-ui`, `/translate-audit`, `/ship-check`. Prefer these workflows over improvising.
+Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supabase-handler`, `db-handler`, `plans-handler`, `email-handler`, `milestone-tracker` (visual build progress page for the user), `landing-sections` (marketing section catalog and rebranding), `payments-handler` (strict rules for connecting any payment provider: official docs only, sandbox first, webhook-verified plan changes). Slash commands in `.claude/commands/`: `/yalla` (one-shot guided launch), `/new-page`, `/add-ui`, `/translate-audit`, `/ship-check`. Prefer these workflows over improvising.
 
 ## Hard rules
 

@@ -19,6 +19,24 @@ export const appConfig = {
       en: "English",
     } as const,
   },
+
+  contact: {
+    /**
+     * Business WhatsApp number in international format, digits only
+     * (e.g. "966512345678"). Empty string = the floating WhatsApp button
+     * is hidden. This is public contact info, not a secret.
+     */
+    whatsapp: "" as string,
+  },
+
+  auth: {
+    /**
+     * Show "Continue with Google" on the sign-in page. Flip to true only
+     * after Google OAuth is configured in Supabase
+     * (docs/human-setup-checklist.md §5).
+     */
+    googleEnabled: false as boolean,
+  },
 } as const;
 
 export type Locale = (typeof appConfig.i18n.locales)[number];

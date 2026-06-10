@@ -17,7 +17,7 @@ export async function Footer() {
           <p className="font-semibold">{appConfig.name}</p>
           <p className="mt-1 text-sm text-foreground/50">{t("tagline")}</p>
         </div>
-        <nav className="flex items-center gap-6 text-sm text-foreground/70">
+        <nav className="flex flex-wrap items-center justify-center gap-6 text-sm text-foreground/70">
           <Link href="/" className="hover:text-foreground">
             {tCommon("home")}
           </Link>
@@ -26,6 +26,12 @@ export async function Footer() {
           </Link>
           <Link href="/contact" className="hover:text-foreground">
             {tCommon("contact")}
+          </Link>
+          <Link href="/privacy" className="hover:text-foreground">
+            {tCommon("privacy")}
+          </Link>
+          <Link href="/terms" className="hover:text-foreground">
+            {tCommon("terms")}
           </Link>
         </nav>
       </div>

@@ -6,7 +6,15 @@
     "dashboard": "Dashboard",
     "home": "Home",
     "pricing": "Pricing",
-    "contact": "Contact"
+    "contact": "Contact",
+    "settings": "Settings",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "whatsappLabel": "Chat with us on WhatsApp"
+  },
+  "meta": {
+    "title": "Yalla Kit: Launch your SaaS in Arabic and English",
+    "description": "An agent-first, Arabic-first SaaS boilerplate built on Next.js and Supabase. RTL-first design, bilingual from the first commit."
   },
   "home": {
     "heroTitle": "Launch your SaaS in Arabic and English",
@@ -126,6 +134,82 @@
       "rights": "All rights reserved."
     }
   },
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "updated": "Last updated: June 10, 2026",
+      "intro": "This policy explains what information we collect when you use our service, why we collect it, and how we handle it. This is a starting template: review it and adapt it to your actual practices before launch.",
+      "sections": [
+        {
+          "title": "Information we collect",
+          "body": "We collect the email address you sign in with, the information you submit through our forms (such as the waitlist and contact form), and basic technical data needed to keep the service running, like session cookies."
+        },
+        {
+          "title": "How we use your information",
+          "body": "We use your information to provide and improve the service, sign you in securely, respond to your messages, and send you emails related to your account. We do not sell your personal data."
+        },
+        {
+          "title": "Data storage and security",
+          "body": "Your data is stored with our infrastructure providers (such as Supabase) and protected with access controls, including row-level security on our database. No method of storage is 100% secure, but we follow current good practices."
+        },
+        {
+          "title": "Your rights",
+          "body": "You can ask us at any time to see, correct, or delete the personal data we hold about you. Contact us through the contact page and we will respond as soon as we can."
+        },
+        {
+          "title": "Third-party services",
+          "body": "We rely on third-party providers for hosting, authentication, email delivery, and (if enabled) payments. Each handles your data under its own privacy policy."
+        },
+        {
+          "title": "Changes to this policy",
+          "body": "If we make material changes to this policy, we will update the date at the top of this page and, where appropriate, notify you by email."
+        },
+        {
+          "title": "Contact us",
+          "body": "Questions about this policy? Reach us through the contact page and we will be happy to help."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "updated": "Last updated: June 10, 2026",
+      "intro": "These terms govern your use of our service. By creating an account or using the service you agree to them. This is a starting template: review it and adapt it to your product before launch.",
+      "sections": [
+        {
+          "title": "Acceptance of terms",
+          "body": "By accessing or using the service you confirm that you can form a binding contract and that you accept these terms and our privacy policy."
+        },
+        {
+          "title": "Your account",
+          "body": "You are responsible for the email account you sign in with and for everything that happens under your account. Tell us immediately if you suspect unauthorized use."
+        },
+        {
+          "title": "Acceptable use",
+          "body": "Do not misuse the service: no unlawful content, no attempts to break or overload the system, no infringing other people's rights, and no reselling the service without our written permission."
+        },
+        {
+          "title": "Subscriptions and payments",
+          "body": "Paid plans renew automatically until cancelled. Prices and plan limits are shown on the pricing page. When you cancel, your plan stays active until the end of the period you paid for."
+        },
+        {
+          "title": "Termination",
+          "body": "You can stop using the service at any time. We may suspend or terminate accounts that violate these terms, and we will tell you why unless the law prevents us."
+        },
+        {
+          "title": "Limitation of liability",
+          "body": "The service is provided as is. To the maximum extent allowed by law, we are not liable for indirect or consequential damages, and our total liability is limited to what you paid us in the last 12 months."
+        },
+        {
+          "title": "Changes to these terms",
+          "body": "We may update these terms. If the changes are material we will update the date above and notify you. Continuing to use the service after changes means you accept them."
+        },
+        {
+          "title": "Contact us",
+          "body": "Questions about these terms? Reach us through the contact page."
+        }
+      ]
+    }
+  },
   "pricing": {
     "title": "Simple, honest pricing",
     "subtitle": "Start free, upgrade when you grow. Cancel anytime.",
@@ -183,6 +267,8 @@
   "auth": {
     "signInTitle": "Sign in to your account",
     "signInSubtitle": "We'll email you a magic link - no password needed.",
+    "googleButton": "Continue with Google",
+    "or": "or",
     "emailLabel": "Email address",
     "emailPlaceholder": "you@example.com",
     "submit": "Send magic link",
@@ -196,6 +282,17 @@
     "welcome": "Welcome back",
     "signedInAs": "Signed in as {email}",
     "planLabel": "Your plan",
+    "settingsLink": "Settings",
     "setupNotice": "Supabase is not configured yet, so authentication is disabled. Follow docs/human-setup-checklist.md to connect your project."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Your account, plan, and preferences.",
+    "account": "Account",
+    "planLabel": "Current plan",
+    "changePlan": "Change plan",
+    "languageLabel": "Language",
+    "signOutLabel": "Sign out of your account",
+    "deleteHint": "Want to delete your account and all its data? Send us a message through the contact page and we will take care of it."
   }
 }

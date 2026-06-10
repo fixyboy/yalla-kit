@@ -49,6 +49,20 @@ In the Supabase dashboard, open **Authentication → Emails → SMTP Settings** 
 
 Any other SMTP provider (Resend, SES, Gmail Workspace) works identically - just change host/port/credentials.
 
+## 5. Google sign-in (optional, ~10 minutes)
+
+Adds a "Continue with Google" button next to the magic link. Credentials go into the SUPABASE DASHBOARD here, not into `.env.local`.
+
+1. Go to https://console.cloud.google.com → create a project (or pick one) → **APIs & Services → OAuth consent screen**. Fill in app name, support email, and your domain. External user type is fine.
+2. Open **APIs & Services → Credentials → Create credentials → OAuth client ID**, type **Web application**.
+3. In the Supabase dashboard, open **Authentication → Sign In / Providers → Google**: it shows you the exact **callback URL** (looks like `https://<project>.supabase.co/auth/v1/callback`). Paste that into the Google form under **Authorized redirect URIs**.
+4. Copy the **Client ID** and **Client secret** Google gives you into that same Supabase Google provider screen, and enable the provider.
+5. Tell the agent "Google sign-in is configured" - it will flip `auth.googleEnabled` to `true` in `src/config/app.config.ts` and verify the button works with you.
+
+## 6. Payments (when you are ready to charge)
+
+Creating the merchant account is human work: sign up (Polar, Paddle, Lemon Squeezy, Moyasar, Paymob, or Tap), complete business verification/KYC (gateways can take days to approve), and copy the API keys into `.env.local` yourself when the agent asks. The agent follows the strict rules in the `payments-handler` skill: official docs only, sandbox first, and your plan only changes through verified webhooks.
+
 ---
 
 After steps 1-2: run `pnpm dev`, open http://localhost:3000, click **Sign in**, and use your own email. The magic link should land in your inbox and bring you back signed-in to the dashboard.

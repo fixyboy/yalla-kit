@@ -2,6 +2,16 @@ import { getTranslations } from "next-intl/server";
 import { SiteHeader } from "@/components/site-header";
 import { PricingSection, Footer } from "@/components/sections";
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "pricing" });
+  return { title: t("title"), description: t("subtitle") };
+}
+
 export default async function PricingPage() {
   const t = await getTranslations("pricing");
 

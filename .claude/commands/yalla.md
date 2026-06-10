@@ -13,6 +13,7 @@ Ask the user, in their preferred language (offer Arabic or English):
 2. One sentence: what does the product do? (you'll write the tagline/hero from this)
 3. Default language: Arabic or English?
 4. Anything to add or remove from the three pricing tiers? (show them the current Starter/Pro/Business in one compact list)
+5. "Want a floating WhatsApp chat button on your site? Visitors in the region often prefer it over contact forms. If yes, what's your business WhatsApp number, with country code?" If yes, put the number (digits only, e.g. 966512345678) into `appConfig.contact.whatsapp` during Phase 2. A phone number is public contact info, not a secret, so it is fine in the chat.
 
 Then use the `milestone-tracker` skill: create `docs/build-progress.md` with one milestone
 per remaining phase (Brand it, Connect the database, Email, Ship check) and show them the
