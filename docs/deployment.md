@@ -21,12 +21,16 @@ from the dashboard. The kit ships a complete workaround:
 - `/api/health` performs one real read (the `keepalive` table from migration
   0004) through the anon key and reports `{ ok: true, db: "reachable" }`.
 - `.github/workflows/keepalive.yml` pings that endpoint twice a week. To turn
-  it on: in your GitHub repo, open **Settings → Secrets and variables →
-  Actions → Variables** and create `APP_URL` with your deployed site URL.
-  Until then the workflow exits quietly.
-- Not using GitHub? Point any free uptime pinger (UptimeRobot, cron-job.org)
-  at `https://yourdomain.com/api/health`. Same effect, plus you get downtime
-  alerts for free.
+  it on: push the repo to GitHub (Actions is on by default), then open
+  **Settings → Secrets and variables → Actions → Variables** and create
+  `APP_URL` with your deployed site URL. That variable is the only manual
+  step; until it exists the workflow exits quietly.
+- Caveat: GitHub pauses scheduled workflows in repos with no commits for 60
+  days (it emails you; one click re-enables). Fine for active projects, risky
+  for ship-and-forget ones.
+- The more set-and-forget option: point any free uptime pinger (UptimeRobot,
+  cron-job.org) at `https://yourdomain.com/api/health`. It pings forever with
+  no GitHub involvement, plus you get downtime alerts for free.
 
 If the project still gets paused (laptop-only projects with no deploy yet),
 restore it in the Supabase dashboard and ping the endpoint manually. Upgrading
