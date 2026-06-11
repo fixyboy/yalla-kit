@@ -283,7 +283,12 @@
     "signedInAs": "Signed in as {email}",
     "planLabel": "Your plan",
     "settingsLink": "Settings",
-    "setupNotice": "Supabase is not configured yet, so authentication is disabled. Follow docs/human-setup-checklist.md to connect your project."
+    "setupNotice": "Supabase is not configured yet, so authentication is disabled. Follow docs/human-setup-checklist.md to connect your project.",
+    "founderTitle": "Your business at a glance",
+    "waitlistCount": "Waitlist signups",
+    "messagesCount": "Contact messages",
+    "recentMessages": "Latest messages",
+    "noMessages": "No messages yet. Share your site and they will land here."
   },
   "settings": {
     "title": "Settings",

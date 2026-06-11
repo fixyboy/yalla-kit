@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { hasSupabaseEnv } from "@/lib/env";
 import { contactSchema } from "@/lib/validations";
 import { rateLimit, clientKey } from "@/lib/rate-limit";
+import { notifyOwner } from "@/lib/email/notify-owner";
 
 export async function POST(request: Request) {
   // 5 messages per IP per 10 minutes; contacts has a 5000 char body, so
@@ -27,6 +28,17 @@ export async function POST(request: Request) {
   if (error) {
     return NextResponse.json({ error: "server_error" }, { status: 500 });
   }
+
+  // Reply-to is the visitor, so the owner can answer with one click.
+  void notifyOwner({
+    subject: `New message from ${parsed.data.name}`,
+    lines: [
+      ["Name", parsed.data.name],
+      ["Email", parsed.data.email],
+      ["Message", parsed.data.message],
+    ],
+    replyTo: parsed.data.email,
+  });
 
   return NextResponse.json({ ok: true });
 }

@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { hasSupabaseEnv } from "@/lib/env";
 import { waitlistSchema } from "@/lib/validations";
 import { rateLimit, clientKey } from "@/lib/rate-limit";
+import { notifyOwner } from "@/lib/email/notify-owner";
 
 export async function POST(request: Request) {
   // 5 signups per IP per 10 minutes is plenty for humans, hostile to bots.
@@ -30,6 +31,16 @@ export async function POST(request: Request) {
   // leak which emails are registered.
   if (error && error.code !== "23505") {
     return NextResponse.json({ error: "server_error" }, { status: 500 });
+  }
+
+  if (!error) {
+    void notifyOwner({
+      subject: "New waitlist signup",
+      lines: [
+        ["Email", parsed.data.email],
+        ["Name", parsed.data.name ?? "(not given)"],
+      ],
+    });
   }
 
   return NextResponse.json({ ok: true });

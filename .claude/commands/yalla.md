@@ -43,9 +43,9 @@ full checklist in the chat as the build plan.
 5. Mark the milestone done in `docs/build-progress.md` and show them the updated checklist.
 6. Offer the milestone review again (bugs pass + "does sign-in behave the way you expected?"). Fix anything found before moving on.
 
-## Phase 4 - Optional: email (offer, don't push)
+## Phase 4 - Optional: email and analytics (offer, don't push)
 
-If they have Hostinger email (or any SMTP), walk through checklist §3; they type the SMTP values into `.env.local` themselves (same rule: no secrets in the chat). Otherwise note it as a before-launch TODO and move on. Either way, update the email milestone in `docs/build-progress.md`, show the checklist, and offer the milestone review (skip the bugs pass if no code changed; the logic question "did the test email arrive and look right?" still counts).
+If they have Hostinger email (or any SMTP), walk through checklist §3; they type the SMTP values into `.env.local` themselves (same rule: no secrets in the chat). Once SMTP works, tell them the good news: the product now emails them on every waitlist signup and contact message automatically. Also offer analytics ("want to know how many people visit your site?"): checklist §7, five minutes, one env value. Also remind them of the owner step (checklist §2.4) so their dashboard shows signups and messages. Otherwise note these as before-launch TODOs and move on. Either way, update the email milestone in `docs/build-progress.md`, show the checklist, and offer the milestone review (skip the bugs pass if no code changed; the logic question "did the test email arrive and look right?" still counts).
 
 ## Phase 5 - Ship check
 

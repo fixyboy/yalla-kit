@@ -283,7 +283,12 @@
     "signedInAs": "مسجّل الدخول باسم {email}",
     "planLabel": "خطتك الحالية",
     "settingsLink": "الإعدادات",
-    "setupNotice": "لم يتم إعداد Supabase بعد، لذا المصادقة معطّلة. اتبع docs/human-setup-checklist.md لربط مشروعك."
+    "setupNotice": "لم يتم إعداد Supabase بعد، لذا المصادقة معطّلة. اتبع docs/human-setup-checklist.md لربط مشروعك.",
+    "founderTitle": "نشاطك في لمحة",
+    "waitlistCount": "المسجلون في قائمة الانتظار",
+    "messagesCount": "رسائل التواصل",
+    "recentMessages": "أحدث الرسائل",
+    "noMessages": "لا رسائل بعد. شارك موقعك وستصل الرسائل هنا."
   },
   "settings": {
     "title": "الإعدادات",

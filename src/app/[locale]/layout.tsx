@@ -8,6 +8,7 @@ import { appConfig, isRtl } from "@/config/app.config";
 import { getAppUrl } from "@/lib/env";
 import { Providers } from "@/components/providers";
 import { WhatsappFloat } from "@/components/whatsapp-float";
+import { Analytics } from "@/components/analytics";
 import "../globals.css";
 
 const latin = Geist({
@@ -92,6 +93,7 @@ export default async function LocaleLayout({
             {children}
             <WhatsappFloat />
           </Providers>
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>

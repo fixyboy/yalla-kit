@@ -37,6 +37,10 @@ The same applies to build tooling: pnpm 10 vs 11 is a live example (the `pnpm` f
 - `src/components/ui/` - shadcn/ui components, generated with the RTL preset. Add more via `pnpm dlx shadcn@latest add <name> -y` (or the `/add-ui` command). Radix direction is wired in `src/components/providers.tsx`. Also holds the animated components (`marquee`, `infinite-slider`, `text-effect`, `animated-group`, `border-beam`); the horizontal ones auto-mirror under RTL.
 - `src/components/sections/` - prebuilt bilingual marketing sections (hero, logo cloud, features, how-it-works, with/without, testimonials, pricing with monthly/annual toggle, FAQ, CTA, footer). Catalog and rebranding rules in the `landing-sections` skill; the landing page composes them.
 - `src/lib/email/send-mail.ts` - SMTP transactional email (Hostinger-ready). Logs to console in dev when unconfigured; throws in prod.
+- `src/lib/email/notify-owner.ts` - emails the owner on waitlist signups and contact messages (fire-and-forget via `void`, never breaks the request; recipient = `OWNER_NOTIFICATIONS_EMAIL` or `SMTP_USER`).
+- Founder dashboard: `(app)/app/page.tsx` shows waitlist/message counts and latest messages to admins (`profiles.is_admin`, migration 0005; the owner promotes themselves via SQL Editor, checklist §2.4). The founder IS the admin; do not build a separate admin panel for this.
+- `src/components/analytics.tsx` - optional cookieless analytics (Plausible or Umami) via env vars; renders nothing when unset. Setup in checklist §7.
+- `docs/when-things-break.md` - founder-facing failure guide (what to paste to the agent). Point users to it when handing off a finished project.
 - `src/config/plans.config.ts` - subscription tiers, prices, quotas, provider ids. Bilingual copy lives in `messages/*` under `pricing.plans.<id>` (test-enforced).
 - `src/lib/plans/get-user-plan.ts` - resolves a user's plan from `profiles.plan_id`.
 - `supabase/migrations/*.sql` - numbered, append-only schema with RLS. Applied by the human via SQL Editor (see db-handler skill).
