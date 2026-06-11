@@ -20,13 +20,12 @@ export async function GET() {
     .from("keepalive")
     .select("id")
     .limit(1)
-    .single();
+    .maybeSingle();
 
   if (error) {
-    return NextResponse.json(
-      { ok: false, db: "error", message: error.message },
-      { status: 503 }
-    );
+    // Keep the response opaque; details go to the server log only.
+    console.error("health check failed:", error.message);
+    return NextResponse.json({ ok: false, db: "error" }, { status: 503 });
   }
 
   return NextResponse.json({ ok: true, db: "reachable" });

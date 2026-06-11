@@ -2,8 +2,14 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { hasSupabaseEnv } from "@/lib/env";
 import { waitlistSchema } from "@/lib/validations";
+import { rateLimit, clientKey } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  // 5 signups per IP per 10 minutes is plenty for humans, hostile to bots.
+  if (!rateLimit(clientKey(request, "waitlist"), 5, 10 * 60_000)) {
+    return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+  }
+
   const body = await request.json().catch(() => null);
   const parsed = waitlistSchema.safeParse(body);
   if (!parsed.success) {

@@ -10,8 +10,14 @@ import { routing } from "@/i18n/routing";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
+  // Only allow same-site relative paths: must start with exactly one "/".
+  // "//evil.com" or "/\evil.com" would be treated as protocol-relative
+  // URLs by the browser and turn this into an open redirect.
+  const rawNext = searchParams.get("next");
   const next =
-    searchParams.get("next") ?? `/${routing.defaultLocale}/app`;
+    rawNext && /^\/(?![/\\])/.test(rawNext)
+      ? rawNext
+      : `/${routing.defaultLocale}/app`;
 
   if (code) {
     const supabase = await createClient();

@@ -40,7 +40,7 @@ The same applies to build tooling: pnpm 10 vs 11 is a live example (the `pnpm` f
 - `src/config/plans.config.ts` - subscription tiers, prices, quotas, provider ids. Bilingual copy lives in `messages/*` under `pricing.plans.<id>` (test-enforced).
 - `src/lib/plans/get-user-plan.ts` - resolves a user's plan from `profiles.plan_id`.
 - `supabase/migrations/*.sql` - numbered, append-only schema with RLS. Applied by the human via SQL Editor (see db-handler skill).
-- `src/app/api/{waitlist,contact}/route.ts` - public insert endpoints, Zod-validated (`src/lib/validations.ts`).
+- `src/app/api/{waitlist,contact}/route.ts` - public insert endpoints, Zod-validated (`src/lib/validations.ts`), per-IP rate limited via `src/lib/rate-limit.ts` (in-memory, single instance; move to a shared store like Upstash if you scale out, or add Turnstile for stronger spam protection).
 - `src/app/api/health/route.ts` - health check + Supabase keep-alive (reads the `keepalive` table so scheduled pings defeat the free-tier 7 day pause; workflow in `.github/workflows/keepalive.yml`, docs in `docs/deployment.md`).
 - `src/app/[locale]/(website)/{privacy,terms}/` - legal pages rendered by `src/components/legal-page.tsx` from `legal.*` in messages. TEMPLATE text: the user must review it before launch (ship-check reminds them).
 - `src/app/{sitemap,robots}.ts` - localized sitemap with hreflang alternates + robots (blocks `/app`). Add new public routes to `sitemap.ts`. Per-locale metadata lives in `src/app/[locale]/layout.tsx` (`meta.*` in messages).
