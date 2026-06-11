@@ -41,6 +41,7 @@ The same applies to build tooling: pnpm 10 vs 11 is a live example (the `pnpm` f
 - `src/lib/plans/get-user-plan.ts` - resolves a user's plan from `profiles.plan_id`.
 - `supabase/migrations/*.sql` - numbered, append-only schema with RLS. Applied by the human via SQL Editor (see db-handler skill).
 - `src/app/api/{waitlist,contact}/route.ts` - public insert endpoints, Zod-validated (`src/lib/validations.ts`).
+- `src/app/api/health/route.ts` - health check + Supabase keep-alive (reads the `keepalive` table so scheduled pings defeat the free-tier 7 day pause; workflow in `.github/workflows/keepalive.yml`, docs in `docs/deployment.md`).
 - `src/app/[locale]/(website)/{privacy,terms}/` - legal pages rendered by `src/components/legal-page.tsx` from `legal.*` in messages. TEMPLATE text: the user must review it before launch (ship-check reminds them).
 - `src/app/{sitemap,robots}.ts` - localized sitemap with hreflang alternates + robots (blocks `/app`). Add new public routes to `sitemap.ts`. Per-locale metadata lives in `src/app/[locale]/layout.tsx` (`meta.*` in messages).
 - `src/components/whatsapp-float.tsx` - floating WhatsApp button, shown only when `appConfig.contact.whatsapp` is set (offered during /yalla).
@@ -50,7 +51,7 @@ The same applies to build tooling: pnpm 10 vs 11 is a live example (the `pnpm` f
 
 ## Skills & commands
 
-Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supabase-handler`, `db-handler`, `plans-handler`, `email-handler`, `milestone-tracker` (visual build progress page for the user), `landing-sections` (marketing section catalog and rebranding), `payments-handler` (strict rules for connecting any payment provider: official docs only, sandbox first, webhook-verified plan changes). Slash commands in `.claude/commands/`: `/yalla` (one-shot guided launch), `/new-page`, `/add-ui`, `/translate-audit`, `/ship-check`. Prefer these workflows over improvising.
+Skills in `.claude/skills/` auto-load by topic: `i18n-content`, `rtl-ui`, `supabase-handler`, `db-handler`, `plans-handler`, `email-handler`, `milestone-tracker` (visual build progress page for the user), `landing-sections` (marketing section catalog and rebranding), `payments-handler` (strict rules for connecting any payment provider: official docs only, sandbox first, webhook-verified plan changes). Also vendored: the OFFICIAL Supabase skills `supabase` (auth, SSR, RLS, migrations, all Supabase products) and `supabase-postgres-best-practices` (Postgres performance reference). Prefer them for Supabase API specifics; `supabase-handler` and `db-handler` stay authoritative for where things live in THIS repo. Slash commands in `.claude/commands/`: `/yalla` (one-shot guided launch), `/new-page`, `/add-ui`, `/translate-audit`, `/ship-check`. Prefer these workflows over improvising.
 
 ## Hard rules
 

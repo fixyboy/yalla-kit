@@ -12,6 +12,26 @@ Whatever the host, three things always need updating for production:
 3. If Google sign-in is enabled, add the production domain to the Google OAuth
    client too.
 
+## Keep your free Supabase project awake
+
+Supabase pauses free-tier projects after 7 days without API activity. A paused
+project means sign-in and every database read fails until someone restores it
+from the dashboard. The kit ships a complete workaround:
+
+- `/api/health` performs one real read (the `keepalive` table from migration
+  0004) through the anon key and reports `{ ok: true, db: "reachable" }`.
+- `.github/workflows/keepalive.yml` pings that endpoint twice a week. To turn
+  it on: in your GitHub repo, open **Settings → Secrets and variables →
+  Actions → Variables** and create `APP_URL` with your deployed site URL.
+  Until then the workflow exits quietly.
+- Not using GitHub? Point any free uptime pinger (UptimeRobot, cron-job.org)
+  at `https://yourdomain.com/api/health`. Same effect, plus you get downtime
+  alerts for free.
+
+If the project still gets paused (laptop-only projects with no deploy yet),
+restore it in the Supabase dashboard and ping the endpoint manually. Upgrading
+to the Pro plan removes pausing entirely.
+
 ## Deploying to Hostinger (managed Node.js)
 
 Battle-tested notes from shipping yalla-kit sites on Hostinger's managed Node.js

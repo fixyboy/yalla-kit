@@ -17,7 +17,8 @@ Steps that require a human with a browser - an AI agent cannot do these for you.
 
 1. In the Supabase dashboard, open **SQL Editor**.
 2. Open each file in `supabase/migrations/` (in number order: 0001, 0002, 0003…), paste its contents, and click **Run**. Each should report "Success".
-3. These create: user profiles (auto-created on signup, holds the user's plan), the waitlist table, and the contact-messages table - all with Row Level Security enabled.
+3. These create: user profiles (auto-created on signup, holds the user's plan), the waitlist table, the contact-messages table, and a tiny keepalive table - all with Row Level Security enabled.
+4. Heads up: Supabase pauses free projects after 7 days without activity. After you deploy, enable the keep-alive ping (2 minutes, see "Keep your free Supabase project awake" in `docs/deployment.md`) so your app never goes to sleep.
 
 ## 3. Auth redirect URLs (~2 minutes)
 
