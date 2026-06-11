@@ -41,6 +41,8 @@ The same applies to build tooling: pnpm 10 vs 11 is a live example (the `pnpm` f
 - Founder dashboard: `(app)/app/page.tsx` shows waitlist/message counts and latest messages to admins (`profiles.is_admin`, migration 0005; the owner promotes themselves via SQL Editor, checklist §2.4). The founder IS the admin; do not build a separate admin panel for this.
 - `src/components/analytics.tsx` - optional cookieless analytics (Plausible or Umami) via env vars; renders nothing when unset. Setup in checklist §7.
 - `docs/when-things-break.md` - founder-facing failure guide (what to paste to the agent). Point users to it when handing off a finished project.
+- `docs/post-launch-checklist.md` - operations checklist for live products (error monitoring, database backups, what ships vs what to add later). Walk it with the user when they mention real users, real money, or ask "is this production-ready?".
+- `src/app/[locale]/not-found.tsx` + `[...rest]/page.tsx` - bilingual 404 for unknown URLs.
 - `src/config/plans.config.ts` - subscription tiers, prices, quotas, provider ids. Bilingual copy lives in `messages/*` under `pricing.plans.<id>` (test-enforced).
 - `src/lib/plans/get-user-plan.ts` - resolves a user's plan from `profiles.plan_id`.
 - `supabase/migrations/*.sql` - numbered, append-only schema with RLS. Applied by the human via SQL Editor (see db-handler skill).

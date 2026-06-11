@@ -12,6 +12,11 @@
     "terms": "Terms of Service",
     "whatsappLabel": "Chat with us on WhatsApp"
   },
+  "notFound": {
+    "title": "This page does not exist",
+    "description": "The link may be old or mistyped. Nothing is broken; head back home and continue from there.",
+    "backHome": "Back to the homepage"
+  },
   "meta": {
     "title": "Yalla Kit: Launch your SaaS in Arabic and English",
     "description": "An agent-first, Arabic-first SaaS boilerplate built on Next.js and Supabase. RTL-first design, bilingual from the first commit."
