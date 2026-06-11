@@ -73,12 +73,14 @@ Creating the merchant account is human work: sign up (Polar, Paddle, Lemon Squee
 
 Answers "did anyone visit my site?" without cookies or consent banners.
 
-1. Pick one: https://plausible.io (paid after 30 day trial) or https://cloud.umami.is (free tier).
-2. Create an account and add your website; the provider gives you a domain name (Plausible) or a website ID (Umami).
-3. Put it in `.env.local` (and in your host's env vars when you deploy):
-   - Plausible → `NEXT_PUBLIC_PLAUSIBLE_DOMAIN=yourdomain.com`
-   - Umami → `NEXT_PUBLIC_UMAMI_WEBSITE_ID=<the id>`
-4. Tell the agent "analytics is configured" - it will verify the script loads. Visits appear in the provider's dashboard.
+We recommend **Umami** (https://cloud.umami.is): it has a real free tier, no credit card.
+
+1. Create an account at https://cloud.umami.is and click **Add website**; you get a **website ID**.
+2. Put it in `.env.local` (and in your host's env vars when you deploy):
+   - `NEXT_PUBLIC_UMAMI_WEBSITE_ID=<the id>`
+3. Tell the agent "analytics is configured" - it will verify the script loads. Visits appear in the Umami dashboard.
+
+Prefer Plausible (https://plausible.io, paid after a 30 day trial)? Same flow: set `NEXT_PUBLIC_PLAUSIBLE_DOMAIN=yourdomain.com` instead.
 
 ---
 

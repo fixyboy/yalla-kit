@@ -11,7 +11,7 @@ block the first launch; all of them matter once the product is real.
 | Item | Status | What to do |
 |---|---|---|
 | Custom 404 page | Done, bilingual | Nothing. Unknown URLs show the branded page in both languages. |
-| Analytics | Built, needs one env var | human-setup-checklist §7 (Plausible or Umami, 5 minutes). |
+| Analytics | Built, needs one env var | human-setup-checklist §7 (Umami recommended, free; Plausible supported). |
 | Uptime + Supabase keep-alive | Built, needs one pinger | deployment.md "Keep your free Supabase project awake". The UptimeRobot option doubles as downtime alerts. |
 | Owner notifications | Done once SMTP works | human-setup-checklist §3 and §4. Test by submitting your own contact form. |
 | Form rate limiting | Done (per IP, in memory) | Nothing now. If you scale to several instances or see spam, ask the agent for Upstash or Turnstile. |
