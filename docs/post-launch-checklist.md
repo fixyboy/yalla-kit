@@ -12,10 +12,12 @@ block the first launch; all of them matter once the product is real.
 |---|---|---|
 | Custom 404 page | Done, bilingual | Nothing. Unknown URLs show the branded page in both languages. |
 | Analytics | Built, needs one env var | human-setup-checklist §7 (Umami recommended, free; Plausible supported). |
-| Uptime + Supabase keep-alive | Built, needs one pinger | deployment.md "Keep your free Supabase project awake". The UptimeRobot option doubles as downtime alerts. |
+| Supabase keep-alive (free tier pauses after 7 days idle) | Built, needs one pinger | NOT optional on free Supabase: enable the GitHub Action (set the `APP_URL` repo variable) or point UptimeRobot at `/api/health`. deployment.md "Keep your free Supabase project awake". |
+| Sign in with Google | Built, off by default | Genuinely simple: human-setup-checklist §5 (~10 minutes in two dashboards), then the agent flips `auth.googleEnabled`. Worth doing; it converts better than magic links for most audiences. |
 | Owner notifications | Done once SMTP works | human-setup-checklist §3 and §4. Test by submitting your own contact form. |
 | Form rate limiting | Done (per IP, in memory) | Nothing now. If you scale to several instances or see spam, ask the agent for Upstash or Turnstile. |
-| SEO (sitemap, robots, hreflang) | Done | Nothing. Submit the sitemap in Google Search Console when you own the domain. |
+| SEO (sitemap, robots, hreflang) | Done | Nothing in the code. See Google Search Console below. |
+| Google Search Console | Needs ~10 minutes after deploy | Google will not discover you on its own. Go to https://search.google.com/search-console, add your domain, verify it (DNS record; the agent walks you through it), then submit `https://yourdomain.com/sitemap.xml` under Sitemaps. Tell the agent: "walk me through Google Search Console and submitting my sitemap". |
 
 ## Not built yet, do at the right moment
 
