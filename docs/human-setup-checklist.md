@@ -32,11 +32,15 @@ Steps that require a human with a browser - an AI agent cannot do these for you.
 3. Add to **Redirect URLs**: `http://localhost:3000/auth/callback`
 4. When you deploy, come back and add the production equivalents.
 
-## 4. Email / SMTP (later - defaults work for development)
+## 4. Email (later - defaults work for development)
 
-Supabase sends magic-link emails from its own domain by default (rate-limited, fine for development). Before launch:
+Supabase sends magic-link emails from its own domain by default (rate-limited, fine for development). Your app's own emails (owner notifications, welcomes) need a provider. You have two paths; pick one.
 
-### If you use Hostinger email hosting
+### Path A: SMTP (default, works with most providers)
+
+Easiest if you already have a mailbox. The kit defaults to Hostinger, but the same four `SMTP_*` values work for SES, Postmark, Mailgun, Gmail Workspace, or even Resend's SMTP, just swap host/port/credentials.
+
+#### If you use Hostinger email hosting
 
 1. In hPanel, open **Emails → Email Accounts** and create a mailbox (e.g. `hello@yourdomain.com`). Save the password.
 2. Fill `.env.local`:
@@ -49,11 +53,21 @@ Supabase sends magic-link emails from its own domain by default (rate-limited, f
      which is the safest setup for deliverability.
 3. In hPanel **Emails → DNS settings**, confirm SPF and DKIM records are set for your domain (Hostinger usually adds them automatically) - without them your mail lands in spam.
 
-### Supabase auth emails from your domain
+#### Supabase auth emails from your domain
 
 In the Supabase dashboard, open **Authentication → Emails → SMTP Settings** and enter the SAME credentials. Now magic links also come from your domain.
 
-Any other SMTP provider (Resend, SES, Gmail Workspace) works identically - just change host/port/credentials.
+### Path B: Resend (HTTP API, good if your host blocks SMTP)
+
+Some serverless hosts block the ports SMTP needs. Resend sends over plain HTTPS, so it always works, and it has a free tier.
+
+1. Create an account at https://resend.com and add your domain; follow their steps to verify it (a few DNS records).
+2. Create an API key in the Resend dashboard.
+3. Fill `.env.local`:
+   - `EMAIL_PROVIDER=resend`
+   - `RESEND_API_KEY=<your key>` (type it yourself; it is a secret)
+   - `MAIL_FROM="Your App <hello@yourdomain.com>"` on the domain you verified (required for Resend)
+4. For Supabase magic-link emails, Resend also offers SMTP credentials you can paste into Supabase's SMTP settings; or keep Supabase on Path A.
 
 ## 5. Google sign-in (optional, ~10 minutes)
 
