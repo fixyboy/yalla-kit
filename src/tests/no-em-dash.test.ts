@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { execSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,18 +23,71 @@ const EXCLUDED = [
   ".claude/skills/impeccable/scripts/",
 ];
 
-function trackedFiles(): string[] {
-  return execSync("git ls-files", { cwd: ROOT, encoding: "utf8" })
-    .split("\n")
-    .filter(Boolean)
-    .filter((f) => !EXCLUDED.some((e) => f === e || f.startsWith(e)));
+// Directories the filesystem fallback never descends into.
+const SKIP_DIRS = new Set([
+  ".git",
+  ".next",
+  ".vercel",
+  ".firecrawl",
+  "node_modules",
+  "coverage",
+  "out",
+  "build",
+  "test-results",
+  "playwright-report",
+]);
+
+// Files with no reviewable text content.
+const BINARY = /\.(png|jpe?g|gif|webp|avif|ico|svg|woff2?|ttf|otf|eot|mp4|webm|mp3|pdf|zip)$/i;
+
+/**
+ * Tracked files according to git. Returns null when git is unavailable or
+ * this is not a checkout, which is exactly the case inside an extracted
+ * release archive: the buyer still gets a real check via walk() below.
+ */
+function gitFiles(): string[] | null {
+  try {
+    return execSync("git ls-files", {
+      cwd: ROOT,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+      .split("\n")
+      .filter(Boolean);
+  } catch {
+    return null;
+  }
+}
+
+function walk(dir: string, prefix = ""): string[] {
+  const found: string[] = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      if (SKIP_DIRS.has(entry.name)) continue;
+      found.push(...walk(join(dir, entry.name), rel));
+    } else if (entry.isFile() && !BINARY.test(entry.name)) {
+      found.push(rel);
+    }
+  }
+  return found;
+}
+
+function filesToCheck(): string[] {
+  return (gitFiles() ?? walk(ROOT)).filter(
+    (f) => !EXCLUDED.some((e) => f === e || f.startsWith(e)),
+  );
 }
 
 describe("typography", () => {
-  it("contains no em or en dashes in any tracked file", () => {
+  it("contains no em or en dashes in any repo file", () => {
     const offenders: string[] = [];
+    const files = filesToCheck();
 
-    for (const file of trackedFiles()) {
+    // A wrong file list would make this test vacuously green.
+    expect(files.length, "found no files to check").toBeGreaterThan(100);
+
+    for (const file of files) {
       let content: string;
       try {
         content = readFileSync(join(ROOT, file), "utf8");

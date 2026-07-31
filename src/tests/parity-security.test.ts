@@ -2,8 +2,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+// CRLF is normalized away so the multi-line assertions below hold on a
+// Windows checkout or an extracted release archive, not just on LF.
 function source(path: string) {
-  return readFileSync(join(process.cwd(), path), "utf8").toLowerCase();
+  return readFileSync(join(process.cwd(), path), "utf8")
+    .replace(/\r\n/g, "\n")
+    .toLowerCase();
 }
 
 describe("parity security boundaries", () => {

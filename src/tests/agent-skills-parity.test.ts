@@ -41,7 +41,12 @@ describe("codex pointer skills (.agents/skills)", () => {
 
   it("every pointer has a real description and points home", () => {
     for (const name of expectedNames()) {
-      const content = readFileSync(join(GENERATED, name, "SKILL.md"), "utf8");
+      // Normalize CRLF so the frontmatter pattern matches on a Windows
+      // checkout or an extracted release archive too.
+      const content = readFileSync(
+        join(GENERATED, name, "SKILL.md"),
+        "utf8",
+      ).replace(/\r\n/g, "\n");
       expect(content, `${name} misses frontmatter description`).toMatch(
         /description: >-\n {2}\S/,
       );

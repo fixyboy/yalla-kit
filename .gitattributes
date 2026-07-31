@@ -1,3 +1,8 @@
+# Force LF everywhere: on checkout, and in the release archive. Without this,
+# a machine with core.autocrlf=true exports CRLF, which breaks the tests that
+# assert on multi-line source patterns. Buyers must get the same bytes we test.
+* text=auto eol=lf
+
 # Paths stripped from `git archive` output, which is how the buyer zip is
 # built. Everything here stays in the private repo but never ships.
 
