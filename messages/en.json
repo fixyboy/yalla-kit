@@ -8,9 +8,401 @@
     "pricing": "Pricing",
     "contact": "Contact",
     "settings": "Settings",
+    "blog": "Blog",
+    "docs": "Docs",
+    "about": "About",
+    "waitlist": "Waitlist",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
+    "refund": "Refund Policy",
+    "cookies": "Cookie Policy",
     "whatsappLabel": "Chat with us on WhatsApp"
+  },
+  "admin": {
+    "title": "Admin",
+    "subtitle": "Your business at a glance.",
+    "notConfigured": "The admin panel needs SUPABASE_SERVICE_ROLE_KEY in .env.local. See docs/human-setup-checklist.md.",
+    "statUsers": "Users",
+    "statWaitlist": "Waitlist signups",
+    "statUnread": "Unread messages",
+    "statActiveSubs": "Active subscriptions",
+    "usersTitle": "Users",
+    "searchPlaceholder": "Search by email or name",
+    "search": "Search",
+    "colEmail": "Email",
+    "colName": "Name",
+    "colPlan": "Plan",
+    "colCreated": "Joined",
+    "view": "View",
+    "noUsers": "No users found.",
+    "adminBadge": "Admin",
+    "userTitle": "User",
+    "joined": "Joined {date}",
+    "subscriptionLabel": "Subscription",
+    "savePlan": "Save plan",
+    "adminAccessLabel": "Admin access",
+    "adminAccessOn": "This user can see the admin panel.",
+    "adminAccessOff": "Grant access to stats, users, waitlist, and messages.",
+    "cannotDemoteSelf": "You cannot remove your own admin access.",
+    "makeAdmin": "Make admin",
+    "removeAdmin": "Remove admin",
+    "waitlistTitle": "Waitlist",
+    "exportCsv": "Export CSV",
+    "noWaitlist": "No signups yet. Share your site and they will land here.",
+    "messagesTitle": "Messages",
+    "noMessages": "No messages yet.",
+    "unread": "New",
+    "markRead": "Mark read",
+    "markUnread": "Mark unread",
+    "mfaResetLabel": "Two-factor authentication",
+    "mfaResetHint": "This user has 2FA enabled. Resetting removes it and signs them out everywhere, so they can sign in again after losing their authenticator.",
+    "mfaResetButton": "Reset 2FA",
+    "impersonateLabel": "Sign in as this user",
+    "impersonateHint": "See the app exactly as they do, to debug their problem. Settings, billing, credits, lifetime codes, and admin stay locked while impersonating, and every use is logged.",
+    "impersonateButton": "Impersonate",
+    "plansTitle": "Plan presentation",
+    "plansSubtitle": "Edit the bilingual names, descriptions, feature lists, and visibility customers see. Prices and payment providers remain controlled in the typed config.",
+    "planFreePrice": "Static price: Free",
+    "planStaticPrices": "Static prices: ${monthly} monthly, ${yearly} yearly",
+    "planEnglish": "English presentation",
+    "planArabic": "Arabic presentation",
+    "planName": "Plan name",
+    "planDescription": "Description",
+    "planFeatures": "Features, one per line",
+    "planHighlighted": "Highlight this plan",
+    "planHidden": "Hide this plan from customers",
+    "savePlanPresentation": "Save presentation",
+    "lifetimeTitle": "Lifetime deals",
+    "lifetimeSubtitle": "Create provider-neutral access codes for campaigns, partners, and direct lifetime offers.",
+    "generateCodes": "Generate codes",
+    "generateCodesHint": "Each code grants the selected plan. It can be single-use or shared up to a fixed redemption limit.",
+    "codePrefix": "Prefix",
+    "codeCount": "Number of codes",
+    "maxRedemptions": "Uses per code",
+    "expiresAt": "Expires",
+    "generateCodesButton": "Generate codes",
+    "code": "Code",
+    "redemptions": "Redemptions",
+    "status": "Status",
+    "actions": "Actions",
+    "never": "Never",
+    "notAvailable": "Not available",
+    "noLifetimeCodes": "No lifetime codes yet.",
+    "expireCode": "Expire",
+    "lifetimeStatus": {
+      "active": "Active",
+      "disabled": "Expired by admin",
+      "expired": "Past expiry date",
+      "used": "Fully redeemed"
+    },
+    "creditsTitle": "Credit ledger",
+    "creditsAdminHint": "Add or deduct a specific credit type. Every adjustment is permanent in the audit history.",
+    "creditAction": "Adjustment",
+    "creditAdd": "Add credits",
+    "creditDeduct": "Deduct credits",
+    "creditType": "Credit type",
+    "creditAmount": "Amount",
+    "creditReason": "Audit reason",
+    "creditReasonPlaceholder": "Support correction, promotion, or refund",
+    "creditApply": "Apply",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "paginationSummary": "Page {page} of {pages}, {total} total",
+    "waitlistSearchPlaceholder": "Search email, name, or social account",
+    "messageSearchPlaceholder": "Search sender, company, or message",
+    "codeSearchPlaceholder": "Search code or plan",
+    "colSocial": "Social account",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "deleteConfirm": "Delete permanently",
+    "deleting": "Deleting…",
+    "deleteError": "The item could not be deleted. Refresh and try again.",
+    "deleteWaitlistTitle": "Delete waitlist entry?",
+    "deleteWaitlistDescription": "This permanently removes {email} from the waitlist.",
+    "deleteMessageTitle": "Delete message?",
+    "deleteMessageDescription": "This permanently removes the message from {email}.",
+    "deleteUserTitle": "Delete user account",
+    "deleteUserHint": "Permanently removes the Auth user and all database rows that belong to them.",
+    "deleteUserButton": "Delete user",
+    "deleteUserConfirmTitle": "Permanently delete this user?",
+    "deleteUserConfirmDescription": "This cannot be undone. To confirm, type the complete email address {email}.",
+    "deleteUserConfirmationLabel": "Type {email} to confirm",
+    "growthTitle": "Growth snapshot",
+    "last30Days": "Activity during the last 30 days",
+    "statNewUsers30": "New users",
+    "statNewWaitlist30": "New waitlist signups",
+    "statActiveRate": "Active subscription rate",
+    "planBreakdownTitle": "Plan distribution",
+    "planBreakdownSubtitle": "Current users grouped by application plan.",
+    "planCount": "{count} users, {percentage}%"
+  },
+  "billing": {
+    "title": "Billing",
+    "subtitle": "Your plan, invoices, and payment method.",
+    "currentPlan": "Current plan",
+    "currentPlanButton": "Your current plan",
+    "renewsOn": "Renews on {date}",
+    "endsOn": "Ends on {date}",
+    "manage": "Manage subscription",
+    "choosePlan": "Change plan",
+    "selectPlan": "Choose this plan",
+    "redirecting": "Redirecting…",
+    "successTitle": "Payment received!",
+    "successBody": "Thank you! Your plan updates within a few seconds once the payment provider confirms.",
+    "canceledTitle": "Checkout canceled",
+    "canceledBody": "No charge was made. Pick a plan whenever you're ready.",
+    "notConfigured": "Payments are not configured yet. Add your Stripe or Polar keys to .env.local and fill the plan ids in plans.config.ts.",
+    "noSubscription": "No subscription found for your account yet.",
+    "error": "Something went wrong. Please try again."
+  },
+  "credits": {
+    "title": "Credits",
+    "subtitle": "Buy credit packs and track your balance.",
+    "balanceTitle": "Your balance",
+    "balanceSubtitle": "Credits available to spend right now.",
+    "buyCredits": "Buy credits",
+    "buyPack": "Buy this pack",
+    "redirecting": "Redirecting…",
+    "creditsCount": "{count} credits",
+    "successTitle": "Payment received!",
+    "successBody": "Thank you! Your credits will appear within a few seconds once the payment provider confirms.",
+    "canceledTitle": "Checkout canceled",
+    "canceledBody": "No charge was made. Buy credits whenever you're ready.",
+    "notConfigured": "Payments are not configured yet. Add your Stripe or Polar keys to .env.local and fill the pack ids in credits.config.ts.",
+    "error": "Something went wrong. Please try again.",
+    "types": {
+      "standard": "Standard credits"
+    },
+    "history": {
+      "title": "Transaction history",
+      "subtitle": "Your 50 most recent credit changes.",
+      "empty": "No credit transactions yet.",
+      "type": "Transaction",
+      "creditType": "Credit type",
+      "amount": "Amount",
+      "reason": "Reason",
+      "date": "Date",
+      "purchasedPack": "Purchased the {pack} pack",
+      "transactionTypes": {
+        "credit": "Added",
+        "debit": "Used",
+        "expired": "Expired"
+      },
+      "defaultReasons": {
+        "credit": "Credits added",
+        "debit": "Product usage",
+        "expired": "Credit grant expired"
+      }
+    },
+    "packs": {
+      "starter": {
+        "name": "Starter",
+        "description": "A small top-up to try things out."
+      },
+      "growth": {
+        "name": "Growth",
+        "description": "For steady, regular use."
+      },
+      "scale": {
+        "name": "Scale",
+        "description": "Best value for heavy usage."
+      }
+    }
+  },
+  "lifetime": {
+    "title": "Redeem a lifetime code",
+    "subtitle": "Turn a valid campaign or lifetime-deal code into account access.",
+    "cardTitle": "Activate your access",
+    "cardDescription": "Codes are checked and redeemed atomically, so every valid use is applied exactly once.",
+    "codeLabel": "Lifetime code",
+    "codeHint": "Enter the complete code, including its prefix and hyphen.",
+    "redeemButton": "Redeem code",
+    "redeeming": "Redeeming…",
+    "successTitle": "Code redeemed",
+    "resultTitle": "Code not redeemed",
+    "successPlan": "Your account now has the {plan} plan.",
+    "results": {
+      "idle": "Enter a code when you are ready.",
+      "redeemed": "Your lifetime access is active.",
+      "invalid": "That code was not found or has an invalid format.",
+      "disabled": "That code was expired by the team.",
+      "expired": "That code has passed its expiry date.",
+      "used": "That code has reached its redemption limit.",
+      "already_redeemed": "You already redeemed this code.",
+      "unauthorized": "Sign in before redeeming a code.",
+      "blocked": "Lifetime codes cannot be redeemed while an admin is impersonating an account.",
+      "error": "The code could not be checked. Try again in a moment."
+    }
+  },
+  "uploads": {
+    "dropTitle": "Drop files here or choose from your device",
+    "dropHint": "Up to {count} files, {size} MB each. Images, PDF, text, and CSV.",
+    "uploading": "Uploading securely…",
+    "signInRequired": "Sign in before uploading a file.",
+    "tooLarge": "One of those files is larger than the allowed size.",
+    "unsupportedType": "One of those file types is not allowed.",
+    "uploadError": "A file could not be uploaded. Check that migration 0012 is applied.",
+    "removeError": "The file could not be removed.",
+    "remove": "Remove file",
+    "fileSize": "{size} KB"
+  },
+  "docs": {
+    "title": "Docs",
+    "subtitle": "Guides and answers for getting the most out of your product.",
+    "empty": "No docs yet. The first ones are on their way.",
+    "backToDocs": "Back to all docs",
+    "searchPlaceholder": "Search documentation",
+    "noResults": "No documentation matches that search.",
+    "aiIndex": "AI docs index",
+    "aiFull": "Full text for AI"
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Product news, guides, and lessons learned.",
+    "empty": "No posts yet. The first one is on its way.",
+    "backToBlog": "Back to all posts",
+    "contents": "In this article",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "relatedPosts": "Related posts"
+  },
+  "emails": {
+    "common": {
+      "billingEyebrow": "Billing update",
+      "planLabel": "Plan",
+      "statusLabel": "Status",
+      "billingCta": "Open billing",
+      "supportNote": "Questions? Reply to this email and the team will help.",
+      "securityNote": "If you did not make this change, contact support immediately and secure your account."
+    },
+    "welcome": {
+      "subject": "Welcome to {appName}!",
+      "preview": "Your {appName} workspace is ready.",
+      "eyebrow": "Your account is ready",
+      "greeting": "Welcome aboard! 👋",
+      "body": "Your {appName} account is ready. Everything you need lives in your dashboard: your plan, your settings, and your product.",
+      "cta": "Open your dashboard",
+      "closing": "You are receiving this one-time email because you just created an account at {appName}."
+    },
+    "plan": {
+      "activated": {
+        "subject": "Your {planName} plan is active",
+        "preview": "Your {planName} access is ready.",
+        "title": "You are upgraded",
+        "body": "Your {planName} plan is now active. Your new limits and features are available immediately.",
+        "status": "Active"
+      },
+      "canceled": {
+        "subject": "Your {planName} plan has ended",
+        "preview": "An update about your {planName} access.",
+        "title": "Your plan changed",
+        "body": "Your {planName} subscription has ended and your account has returned to the default plan. Your account and data remain available.",
+        "status": "Ended"
+      }
+    },
+    "credits": {
+      "subject": "{credits, number} credits added",
+      "preview": "Your new credits are ready to use.",
+      "eyebrow": "Credit purchase complete",
+      "title": "Your balance is topped up",
+      "body": "Your payment was confirmed and the credits were added exactly once to your account.",
+      "packLabel": "Pack",
+      "creditsLabel": "Credits added",
+      "cta": "View credits"
+    },
+    "security": {
+      "email": {
+        "subject": "Your sign-in email changed",
+        "preview": "A security update for your account.",
+        "eyebrow": "Security notice",
+        "title": "Email address updated",
+        "body": "The email address used to sign in to your account was changed successfully.",
+        "cta": "Review account settings"
+      },
+      "password": {
+        "subject": "Your password changed",
+        "preview": "A security update for your account.",
+        "eyebrow": "Security notice",
+        "title": "Password updated",
+        "body": "The password for your account was changed successfully.",
+        "cta": "Review account settings"
+      }
+    },
+    "receipt": {
+      "subject": "Your {appName} receipt",
+      "preview": "Payment received: {amount}",
+      "title": "Payment received",
+      "body": "Thank you. Keep this summary for your records. The payment provider remains the source of truth for the official tax invoice.",
+      "itemLabel": "Item",
+      "amountLabel": "Amount",
+      "referenceLabel": "Reference",
+      "providerNote": "Your payment provider may send a separate official invoice or receipt."
+    },
+    "auth": {
+      "confirmation": {
+        "subject": "Confirm your {appName} account",
+        "preview": "One click to finish creating your account.",
+        "eyebrow": "Confirm your email",
+        "title": "Finish setting up your account",
+        "body": "Confirm this email address to activate your account. The link expires and can only be used once.",
+        "cta": "Confirm email address",
+        "note": "If you did not create this account, you can ignore this email."
+      },
+      "magicLink": {
+        "subject": "Sign in to {appName}",
+        "preview": "Your secure sign-in link is ready.",
+        "eyebrow": "Secure sign-in",
+        "title": "Continue to your account",
+        "body": "Use this one-time link to sign in. It expires shortly for your security.",
+        "cta": "Sign in securely",
+        "note": "If you did not request this link, you can ignore this email."
+      },
+      "recovery": {
+        "subject": "Reset your {appName} password",
+        "preview": "Choose a new password securely.",
+        "eyebrow": "Password recovery",
+        "title": "Reset your password",
+        "body": "We received a request to reset your password. Use the secure link below to choose a new one.",
+        "cta": "Choose a new password",
+        "note": "If you did not request a reset, leave your password unchanged and ignore this email."
+      },
+      "emailChange": {
+        "subject": "Confirm your new {appName} email",
+        "preview": "Confirm the new address for your account.",
+        "eyebrow": "Email change",
+        "title": "Confirm your new email address",
+        "body": "Use the secure link below to confirm the new sign-in email for your account.",
+        "cta": "Confirm new email",
+        "note": "If you did not request this change, secure your account and contact support."
+      }
+    },
+    "previewPage": {
+      "devBadge": "Development only",
+      "title": "Email studio",
+      "intro": "Development-only previews of every app and Supabase authentication email in both reading directions.",
+      "authGroup": "Supabase authentication",
+      "appGroup": "Application emails",
+      "openUiGallery": "Open component gallery",
+      "confirmation": "Signup confirmation",
+      "magicLink": "Magic link",
+      "recovery": "Password recovery",
+      "emailChange": "Email change",
+      "welcome": "Welcome",
+      "planActivated": "Plan activated",
+      "planCanceled": "Plan ended",
+      "credits": "Credits purchased",
+      "security": "Security notice",
+      "receipt": "Receipt summary"
+    }
+  },
+  "devGallery": {
+    "title": "Component gallery",
+    "intro": "Development-only page for checking every UI component in both directions and both themes. Not available in production."
   },
   "notFound": {
     "title": "This page does not exist",
@@ -18,12 +410,12 @@
     "backHome": "Back to the homepage"
   },
   "meta": {
-    "title": "Yalla Kit: Launch your SaaS in Arabic and English",
-    "description": "An agent-first, Arabic-first SaaS boilerplate built on Next.js and Supabase. RTL-first design, bilingual from the first commit."
+    "title": "Yalla Kit: From idea to a live app, built entirely with AI",
+    "description": "The first Arabic-first AI boilerplate that takes you from idea to a live app on your own domain. For founders and idea owners, not programmers."
   },
   "home": {
-    "heroTitle": "Launch your SaaS in Arabic and English",
-    "heroSubtitle": "An agent-first boilerplate built on Next.js and Supabase. RTL-first design, bilingual from the first commit, verified by tests.",
+    "heroTitle": "From idea to a live app on your own domain",
+    "heroSubtitle": "The first Arabic-first boilerplate built for AI agents: describe your idea, and your app goes live in Arabic and English. For founders and idea owners, not programmers.",
     "cta": "Get started",
     "secondaryCta": "View pricing",
     "features": {
@@ -46,11 +438,53 @@
     "title": "Be the first to know",
     "subtitle": "Join the waitlist and we'll email you when we launch.",
     "emailPlaceholder": "you@example.com",
+    "emailLabel": "Email address",
+    "nameLabel": "Your name",
+    "namePlaceholder": "How should we call you?",
+    "socialLabel": "Social account",
+    "socialPlaceholder": "@yourhandle or profile URL",
+    "socialHint": "Optional. It helps us understand who is joining.",
     "submit": "Join the waitlist",
     "sending": "Joining…",
     "success": "You're on the list! We'll be in touch.",
     "error": "Something went wrong. Please try again.",
     "notConfigured": "Waitlist is not active yet - Supabase is not configured."
+  },
+  "waitlistPage": {
+    "eyebrow": "Early access",
+    "title": "Join the Yalla Kit waitlist",
+    "subtitle": "Be first to hear about releases, practical Arabic-first product guidance, and new founder tools.",
+    "formTitle": "Save your place",
+    "formSubtitle": "We will only send relevant launch and product updates.",
+    "benefits": [
+      "Early access announcements in Arabic and English",
+      "Useful launch notes for founders in the region",
+      "No purchased lists and no unrelated promotions"
+    ]
+  },
+  "about": {
+    "eyebrow": "Built for the region",
+    "title": "Software should feel native in Arabic from day one",
+    "subtitle": "Yalla Kit gives founders a serious bilingual foundation for turning an idea into a secure, launch-ready product with AI.",
+    "storyTitle": "Why Yalla Kit exists",
+    "storyBody": "Too many products treat Arabic as a translation task after the real product is finished. That creates broken layouts, incomplete journeys, and extra work at the moment a founder should be learning from customers. Yalla Kit starts with both languages, both reading directions, and the operational pieces a real business needs.",
+    "promiseTitle": "What we are building toward",
+    "promiseBody": "Our goal is a kit that an AI agent can extend safely and that a founder can understand without becoming an infrastructure specialist. Clear conventions, visible progress, and strong defaults matter as much as the number of included components.",
+    "valuesTitle": "How we make decisions",
+    "values": [
+      {
+        "title": "Arabic is a product language",
+        "description": "We design for Arabic content, direction, typography, and customer expectations as core product requirements."
+      },
+      {
+        "title": "Founders stay in control",
+        "description": "Configuration is explicit, data lives in your accounts, and provider choices are never hidden behind magic."
+      },
+      {
+        "title": "Safe progress beats fragile speed",
+        "description": "Tests, access rules, and failure paths let AI move quickly without quietly weakening the product."
+      }
+    ]
   },
   "sections": {
     "logoCloud": {
@@ -135,11 +569,65 @@
       ]
     },
     "footer": {
-      "tagline": "Launch your SaaS in Arabic and English.",
+      "tagline": "From idea to a live app, built entirely with AI.",
       "rights": "All rights reserved."
     }
   },
   "legal": {
+    "refund": {
+      "title": "Refund Policy",
+      "updated": "Last updated: July 16, 2026",
+      "intro": "This template explains a clear starting approach to refund requests. Replace it with terms that match your product, payment provider, local consumer rules, and actual commercial promises before launch.",
+      "sections": [
+        {
+          "title": "When to contact us",
+          "body": "If you believe a charge was duplicated, unauthorized, or made after a cancellation should have taken effect, contact us as soon as possible with the account email and payment reference."
+        },
+        {
+          "title": "Eligibility",
+          "body": "Refund eligibility depends on the product delivered, the time since purchase, usage already consumed, and any mandatory rights under the law that applies to you. We review each valid request fairly and consistently."
+        },
+        {
+          "title": "How refunds are returned",
+          "body": "Approved refunds are sent to the original payment method through the payment provider. Bank and wallet processing times are outside our control and may vary by country and provider."
+        },
+        {
+          "title": "Subscriptions and cancellation",
+          "body": "Canceling a subscription normally stops its next renewal and does not automatically refund the current paid period. Your access continues according to the plan terms shown at purchase."
+        },
+        {
+          "title": "Contact",
+          "body": "Submit a request through the contact page. We may ask for information needed to locate the payment and protect the account from fraud."
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "updated": "Last updated: July 16, 2026",
+      "intro": "This policy describes the browser storage used by the starter application. Update it whenever you enable analytics, live chat, advertising, or another service that adds its own cookies.",
+      "sections": [
+        {
+          "title": "Essential cookies",
+          "body": "The application uses essential cookies to keep you signed in, protect account sessions, remember security state, and apply the selected visual theme. The service cannot provide these functions without them."
+        },
+        {
+          "title": "Preferences",
+          "body": "Language and appearance choices may be stored in a cookie or local browser storage so the application can restore them on your next visit."
+        },
+        {
+          "title": "Analytics and optional services",
+          "body": "Analytics and monitoring are optional in this kit. If enabled, their providers may store identifiers or receive technical data. List the providers you actually use and obtain consent where required."
+        },
+        {
+          "title": "Managing browser storage",
+          "body": "You can remove or block cookies in your browser settings. Blocking essential session cookies will prevent sign-in and may stop protected parts of the application from working."
+        },
+        {
+          "title": "Changes and contact",
+          "body": "We update this page when our storage practices change. Contact us if you have a question about a cookie or browser value created by the service."
+        }
+      ]
+    },
     "privacy": {
       "title": "Privacy Policy",
       "updated": "Last updated: June 10, 2026",
@@ -280,9 +768,63 @@
     "sending": "Sending…",
     "checkInbox": "Check your inbox! We sent you a sign-in link.",
     "error": "Something went wrong. Please try again.",
-    "notConfigured": "Supabase is not configured yet. Copy .env.example to .env.local and fill in your project keys."
+    "notConfigured": "Supabase is not configured yet. Copy .env.example to .env.local and fill in your project keys.",
+    "githubButton": "Continue with GitHub",
+    "magicLinkTab": "Magic link",
+    "passwordTab": "Password",
+    "passwordLabel": "Password",
+    "passwordSubmit": "Sign in",
+    "invalidCredentials": "Wrong email or password. Please try again.",
+    "forgotPasswordLink": "Forgot your password?",
+    "noAccount": "Don't have an account?",
+    "signUpLink": "Create one",
+    "signUpTitle": "Create your account",
+    "signUpSubtitle": "Sign up with your email and a password. We'll send you a confirmation link.",
+    "signUpSubmit": "Create account",
+    "passwordHint": "At least {min} characters.",
+    "passwordTooShort": "The password must be at least {min} characters.",
+    "emailInUse": "This email is already registered. Try signing in instead.",
+    "confirmInbox": "Almost there! Check your inbox and confirm your email address.",
+    "haveAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "forgotTitle": "Reset your password",
+    "forgotSubtitle": "Enter your email and we'll send you a link to set a new password.",
+    "forgotSubmit": "Send reset link",
+    "resetLinkSent": "If that email has an account, a reset link is on its way.",
+    "resetTitle": "Choose a new password",
+    "resetSubtitle": "You're signed in through the reset link. Set your new password below.",
+    "resetSubmit": "Save new password",
+    "newPasswordLabel": "New password",
+    "confirmPasswordLabel": "Confirm new password",
+    "passwordMismatch": "The passwords don't match.",
+    "passwordUpdated": "Your password has been updated.",
+    "resetLinkExpired": "This reset link has expired or was already used. Request a new one from the sign-in page.",
+    "mfaTitle": "Two-step verification",
+    "mfaSubtitle": "Enter the 6-digit code from your authenticator app to finish signing in.",
+    "mfaCodeLabel": "Verification code",
+    "mfaSubmit": "Verify and continue",
+    "mfaInvalidCode": "That code didn't work. Check your authenticator app and try again.",
+    "mfaLostDevice": "Lost access to your authenticator? Sign out and contact support to reset it.",
+    "mfaSignOut": "Sign out"
   },
   "app": {
+    "impersonation": {
+      "banner": "You are viewing the app as {email}",
+      "stop": "Stop impersonating"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "settings": "Settings",
+      "billing": "Billing",
+      "credits": "Credits",
+      "lifetime": "Lifetime code",
+      "admin": "Admin",
+      "adminUsers": "Users",
+      "adminPlans": "Plans",
+      "adminLifetimeDeals": "Lifetime deals",
+      "adminWaitlist": "Waitlist",
+      "adminMessages": "Messages"
+    },
     "title": "Dashboard",
     "welcome": "Welcome back",
     "signedInAs": "Signed in as {email}",
@@ -303,6 +845,49 @@
     "changePlan": "Change plan",
     "languageLabel": "Language",
     "signOutLabel": "Sign out of your account",
-    "deleteHint": "Want to delete your account and all its data? Send us a message through the contact page and we will take care of it."
+    "avatarLabel": "Profile photo",
+    "avatarHint": "JPG, PNG, or WebP, up to 2 MB.",
+    "avatarChange": "Change photo",
+    "avatarUploading": "Uploading…",
+    "avatarTooLarge": "That image is too big. Please pick one under 2 MB.",
+    "avatarUploadError": "Upload failed. Make sure migration 0010 (avatars bucket) is applied, then try again.",
+    "nameLabel": "Your name",
+    "namePlaceholder": "How should we call you?",
+    "save": "Save",
+    "saved": "Saved.",
+    "saveError": "Could not save. Please try again.",
+    "emailLabel": "Sign-in email",
+    "emailChangeSent": "Confirmation links sent. Click them to apply the change.",
+    "emailChangeHint": "We'll email a confirmation link to both the old and the new address.",
+    "passwordLabel": "New password",
+    "passwordHint": "Sets a new password. If you signed up with a magic link or Google/GitHub, this adds password sign-in to your account.",
+    "security": "Sign-in and security",
+    "securitySubtitle": "Manage how you sign in to your account.",
+    "linkedAccounts": "Linked sign-in methods",
+    "dangerZone": "Danger zone",
+    "deleteTitle": "Delete account",
+    "deleteWarning": "Permanently removes your account and all its data.",
+    "deleteButton": "Delete account",
+    "deleteConfirmTitle": "Delete your account?",
+    "deleteConfirmBody": "This cannot be undone. Your account and all data linked to it will be permanently removed.",
+    "deleteCancel": "Keep my account",
+    "deleteConfirm": "Yes, delete everything",
+    "deleted": "Your account has been deleted.",
+    "deleteNotConfigured": "Account deletion needs the SUPABASE_SERVICE_ROLE_KEY in .env.local. See docs/human-setup-checklist.md.",
+    "mfaTitle": "Two-factor authentication",
+    "mfaHint": "A 6-digit code from an authenticator app, asked at every sign-in.",
+    "mfaOn": "On",
+    "mfaOff": "Off",
+    "mfaEnable": "Enable",
+    "mfaDisable": "Turn off",
+    "mfaScanQr": "Scan this QR code with your authenticator app (Google Authenticator, 1Password, Authy...), then enter the 6-digit code it shows.",
+    "mfaSecretLabel": "Can't scan? Enter this key manually",
+    "mfaCodeLabel": "6-digit code",
+    "mfaVerify": "Verify and enable",
+    "mfaCancel": "Cancel",
+    "mfaInvalidCode": "That code didn't work. Check your authenticator app and try again.",
+    "mfaEnabledToast": "Two-factor authentication is on.",
+    "mfaDisabledToast": "Two-factor authentication is off.",
+    "mfaDisablePrompt": "Enter a current code from your authenticator app to turn off two-factor authentication."
   }
 }

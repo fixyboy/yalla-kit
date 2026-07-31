@@ -7,8 +7,10 @@ import { appConfig } from "@/config/app.config";
  * (tagline, rights) and reuses `common` for the nav links.
  */
 export async function Footer() {
-  const t = await getTranslations("sections.footer");
-  const tCommon = await getTranslations("common");
+  const [t, tCommon] = await Promise.all([
+    getTranslations("sections.footer"),
+    getTranslations("common"),
+  ]);
 
   return (
     <footer className="border-t border-foreground/10">
@@ -24,14 +26,32 @@ export async function Footer() {
           <Link href="/pricing" className="hover:text-foreground">
             {tCommon("pricing")}
           </Link>
+          <Link href="/about" className="hover:text-foreground">
+            {tCommon("about")}
+          </Link>
+          <Link href="/blog" className="hover:text-foreground">
+            {tCommon("blog")}
+          </Link>
+          <Link href="/docs" className="hover:text-foreground">
+            {tCommon("docs")}
+          </Link>
           <Link href="/contact" className="hover:text-foreground">
             {tCommon("contact")}
+          </Link>
+          <Link href="/waitlist" className="hover:text-foreground">
+            {tCommon("waitlist")}
           </Link>
           <Link href="/privacy" className="hover:text-foreground">
             {tCommon("privacy")}
           </Link>
           <Link href="/terms" className="hover:text-foreground">
             {tCommon("terms")}
+          </Link>
+          <Link href="/refund" className="hover:text-foreground">
+            {tCommon("refund")}
+          </Link>
+          <Link href="/cookies" className="hover:text-foreground">
+            {tCommon("cookies")}
           </Link>
         </nav>
       </div>

@@ -8,7 +8,7 @@ import { notifyOwner } from "@/lib/email/notify-owner";
 export async function POST(request: Request) {
   // 5 messages per IP per 10 minutes; contacts has a 5000 char body, so
   // unthrottled it is a free-tier quota amplifier for spammers.
-  if (!rateLimit(clientKey(request, "contact"), 5, 10 * 60_000)) {
+  if (!(await rateLimit(clientKey(request, "contact"), 5, 10 * 60_000))) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
 

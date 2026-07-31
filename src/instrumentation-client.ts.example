@@ -1,0 +1,24 @@
+// ── Optional: browser error tracking ────────────────────────────────
+// Server, edge, and React Server Component errors are already reported to
+// Sentry (see instrumentation.ts) with ZERO client-side cost. This file
+// adds BROWSER error tracking too, which ships the Sentry SDK (~40 KB gz)
+// to every visitor. It is opt-in on purpose.
+//
+// To enable: rename this file to `instrumentation-client.ts` (drop the
+// `.example`), then set NEXT_PUBLIC_SENTRY_DSN in .env.local. Next.js runs
+// it on the client before hydration.
+
+import * as Sentry from "@sentry/nextjs";
+
+if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
+  Sentry.init({
+    dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+    tracesSampleRate: process.env.NODE_ENV === "development" ? 1.0 : 0.1,
+    // Session Replay is powerful but heavy; uncomment to record sessions:
+    // integrations: [Sentry.replayIntegration()],
+    // replaysOnErrorSampleRate: 1.0,
+  });
+}
+
+// Captures client-side navigation transitions for tracing.
+export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;

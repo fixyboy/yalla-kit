@@ -5,6 +5,7 @@ import { z } from "zod";
 export const waitlistSchema = z.object({
   email: z.email(),
   name: z.string().trim().max(100).optional(),
+  twitterAccount: z.string().trim().max(100).optional(),
 });
 
 export const contactSchema = z.object({

@@ -1,0 +1,40 @@
+# Runs scheduled background jobs by hitting cron API routes on a timer.
+# Currently: /api/cron/expire-credits, which expires credit grants whose
+# expires_at has passed (see src/lib/credits/expire-credits.ts).
+#
+# Setup: in the GitHub repo, go to Settings -> Secrets and variables ->
+# Actions. Add a repository VARIABLE named APP_URL with your deployed site
+# URL (e.g. https://yourdomain.com), and a repository SECRET named
+# CRON_SECRET with a long random string. Set the SAME CRON_SECRET value in
+# your deployment's environment variables (it is what the route checks in
+# the Authorization header). Until both are set, the job exits quietly
+# without doing anything. Prefer no GitHub? Point any scheduler that can
+# send a Bearer header (cron-job.org, a server crontab with curl) at the
+# same URL instead.
+
+name: Scheduled jobs
+
+on:
+  schedule:
+    # Daily at 03:23 UTC. Odd minute avoids the top-of-hour cron rush.
+    - cron: "23 3 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  expire-credits:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Expire credits
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "APP_URL or CRON_SECRET is not set, skipping."
+            exit 0
+          fi
+          url="${APP_URL%/}/api/cron/expire-credits"
+          echo "Calling $url"
+          curl -fsS --max-time 30 -X POST \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "$url"

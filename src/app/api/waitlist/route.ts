@@ -7,7 +7,7 @@ import { notifyOwner } from "@/lib/email/notify-owner";
 
 export async function POST(request: Request) {
   // 5 signups per IP per 10 minutes is plenty for humans, hostile to bots.
-  if (!rateLimit(clientKey(request, "waitlist"), 5, 10 * 60_000)) {
+  if (!(await rateLimit(clientKey(request, "waitlist"), 5, 10 * 60_000))) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
 
@@ -24,7 +24,8 @@ export async function POST(request: Request) {
   const supabase = await createClient();
   const { error } = await supabase.from("waitlist").insert({
     email: parsed.data.email,
-    name: parsed.data.name ?? null,
+    name: parsed.data.name || null,
+    twitter_account: parsed.data.twitterAccount || null,
   });
 
   // Unique violation = already on the list. Treat as success - don't
@@ -38,7 +39,8 @@ export async function POST(request: Request) {
       subject: "New waitlist signup",
       lines: [
         ["Email", parsed.data.email],
-        ["Name", parsed.data.name ?? "(not given)"],
+        ["Name", parsed.data.name || "(not given)"],
+        ["Social account", parsed.data.twitterAccount || "(not given)"],
       ],
     });
   }

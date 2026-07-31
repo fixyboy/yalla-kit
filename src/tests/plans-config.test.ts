@@ -1,9 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { plans, defaultPlanId, getPlan } from "@/config/plans.config";
+import {
+  configuredPaymentProviders,
+  plans,
+  defaultPlanId,
+  getPlan,
+} from "@/config/plans.config";
 import en from "../../messages/en.json";
 import ar from "../../messages/ar.json";
 
 describe("plans config", () => {
+  it("keeps the requested provider boundary at Stripe and Polar", () => {
+    expect(configuredPaymentProviders).toEqual(["stripe", "polar"]);
+  });
+
   it("plan ids are unique", () => {
     const ids = plans.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);

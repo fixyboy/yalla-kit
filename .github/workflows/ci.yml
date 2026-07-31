@@ -1,0 +1,63 @@
+# Runs the verification harness (lint incl. the RTL rule, typecheck, and
+# tests) on every push and pull request. This is the automated half of the
+# kit's "pnpm verify tells the truth" promise. No secrets needed: the app
+# builds and tests without any service configured.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Cancel superseded runs on the same ref to save minutes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pin pnpm 10 to match the committed lockfile. We do NOT use a
+      # packageManager pin in package.json (Hostinger corepack rejects it,
+      # see pnpm-workspace.yaml), so the version is set here explicitly.
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify (lint + typecheck + tests)
+        run: pnpm verify
+
+      - name: Production build
+        run: pnpm build
+
+  # E2E smoke tests run in a separate job so a browser download never slows
+  # the fast verify job. Tests only the public surface (no secrets needed).
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright browser
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run E2E smoke tests
+        run: pnpm test:e2e

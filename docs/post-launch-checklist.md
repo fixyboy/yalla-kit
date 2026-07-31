@@ -17,19 +17,13 @@ block the first launch; all of them matter once the product is real.
 | Owner notifications | Done once SMTP works | human-setup-checklist §3 and §4. Test by submitting your own contact form. |
 | Form rate limiting | Done (per IP, in memory) | Nothing now. If you scale to several instances or see spam, ask the agent for Upstash or Turnstile. |
 | SEO (sitemap, robots, hreflang) | Done | Nothing in the code. See Google Search Console below. |
+| Error monitoring | Built, optional | Set the Sentry variables from human-setup-checklist §9. Browser tracking remains opt-in. |
+| Private product uploads | Built | Apply migration 0012 and keep the `uploads` bucket private. |
+| Background retry queue | Built, needs scheduler | Set `CRON_SECRET`, `APP_URL`, and the service-role key. Watch terminal failures server-side. |
+| Live chat | Built, off by default | Set `NEXT_PUBLIC_CRISP_WEBSITE_ID`, then update your actual privacy and cookie disclosures. WhatsApp remains independent. |
 | Google Search Console | Needs ~10 minutes after deploy | Google will not discover you on its own. Go to https://search.google.com/search-console, add your domain, verify it (DNS record; the agent walks you through it), then submit `https://yourdomain.com/sitemap.xml` under Sitemaps. Tell the agent: "walk me through Google Search Console and submitting my sitemap". |
 
-## Not built yet, do at the right moment
-
-### Error monitoring (when: first real users)
-
-The kit ships no error tracker, so production errors are invisible unless a
-user reports them. Once real people use the app, tell the agent:
-
-"Add error monitoring with Sentry: create the account with me, wire the
-Next.js SDK following Sentry's official docs for this Next.js version, keep
-the DSN in .env.local (I will type it myself), and verify by triggering one
-test error and seeing it in the dashboard."
+## Do at the right moment
 
 ### Database backups (when: data you would cry about losing)
 

@@ -3,51 +3,44 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { Link, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { appConfig } from "@/config/app.config";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { OAuthButtons } from "../oauth-buttons";
 
 type Status = "idle" | "sending" | "sent" | "not-configured";
 
+/**
+ * Sign-in with the magic link as the featured method and, when
+ * appConfig.auth.passwordEnabled, a password tab next to it.
+ */
 export function SignInForm() {
   const t = useTranslations("auth");
   const locale = useLocale();
+  const router = useRouter();
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [status, setStatus] = useState<Status>("idle");
 
-  async function handleGoogle() {
-    let supabase;
+  function getClient() {
     try {
-      supabase = createClient();
+      return createClient();
     } catch {
       setStatus("not-configured");
-      return;
+      return null;
     }
-
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback?next=/${locale}/app`,
-      },
-    });
-
-    if (error) toast.error(t("error"));
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleMagicLink(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus("sending");
 
-    let supabase;
-    try {
-      supabase = createClient();
-    } catch {
-      setStatus("not-configured");
-      return;
-    }
+    const supabase = getClient();
+    if (!supabase) return;
 
     const { error } = await supabase.auth.signInWithOtp({
       email,
@@ -66,66 +59,129 @@ export function SignInForm() {
     toast.success(t("checkInbox"));
   }
 
-  return (
-    <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
-      {appConfig.auth.googleEnabled && (
-        <>
-          <Button type="button" variant="outline" onClick={handleGoogle}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              className="size-4"
-              aria-hidden
-            >
-              <path
-                fill="#4285F4"
-                d="M23.766 12.276c0-.815-.066-1.635-.207-2.438H12.24v4.62h6.482a5.554 5.554 0 0 1-2.399 3.647v3.017h3.868c2.27-2.09 3.575-5.177 3.575-8.846Z"
-              />
-              <path
-                fill="#34A853"
-                d="M12.24 24c3.236 0 5.966-1.062 7.955-2.878l-3.868-3.017c-1.077.733-2.467 1.148-4.083 1.148-3.13 0-5.785-2.112-6.738-4.951h-3.99v3.108A12.005 12.005 0 0 0 12.24 24Z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M5.502 14.302a7.188 7.188 0 0 1 0-4.594V6.6H1.516a12.01 12.01 0 0 0 0 10.81l3.986-3.108Z"
-              />
-              <path
-                fill="#EA4335"
-                d="M12.24 4.748c1.765-.028 3.47.636 4.748 1.852l3.425-3.425C18.244 1.14 15.305-.034 12.24 0 7.665 0 3.483 2.578 1.516 6.6l3.986 3.108c.948-2.844 3.607-4.96 6.738-4.96Z"
-              />
-            </svg>
-            {t("googleButton")}
-          </Button>
-          <div className="flex items-center gap-3">
-            <Separator className="flex-1" />
-            <span className="text-xs text-muted-foreground">{t("or")}</span>
-            <Separator className="flex-1" />
-          </div>
-        </>
-      )}
-      <div className="flex flex-col gap-2">
-        <Label htmlFor="email">{t("emailLabel")}</Label>
-        <Input
-          id="email"
-          type="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder={t("emailPlaceholder")}
-          dir="ltr"
-        />
-      </div>
+  async function handlePassword(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("sending");
 
+    const supabase = getClient();
+    if (!supabase) return;
+
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (error) {
+      setStatus("idle");
+      toast.error(t("invalidCredentials"));
+      return;
+    }
+
+    // Users with 2FA enrolled verify their authenticator code next; the
+    // proxy enforces this anyway, but routing directly avoids a redirect.
+    const { data: aal } =
+      await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (aal?.currentLevel === "aal1" && aal?.nextLevel === "aal2") {
+      router.push("/mfa");
+      return;
+    }
+
+    router.push("/app");
+    router.refresh();
+  }
+
+  const emailField = (
+    <div className="flex flex-col gap-2">
+      <Label htmlFor="email">{t("emailLabel")}</Label>
+      <Input
+        id="email"
+        type="email"
+        required
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder={t("emailPlaceholder")}
+        dir="ltr"
+      />
+    </div>
+  );
+
+  const magicLinkForm = (
+    <form onSubmit={handleMagicLink} className="flex flex-col gap-4">
+      {emailField}
       <Button type="submit" disabled={status === "sending"}>
         {status === "sending" ? t("sending") : t("submit")}
       </Button>
-
       {status === "sent" && (
         <p className="text-sm text-muted-foreground">{t("checkInbox")}</p>
       )}
+    </form>
+  );
+
+  return (
+    <div className="mt-8 flex flex-col gap-4">
+      <OAuthButtons onNotConfigured={() => setStatus("not-configured")} />
+
+      {appConfig.auth.passwordEnabled ? (
+        <Tabs defaultValue="magic-link">
+          <TabsList className="w-full">
+            <TabsTrigger value="magic-link" className="flex-1">
+              {t("magicLinkTab")}
+            </TabsTrigger>
+            <TabsTrigger value="password" className="flex-1">
+              {t("passwordTab")}
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="magic-link" className="pt-2">
+            {magicLinkForm}
+          </TabsContent>
+          <TabsContent value="password" className="pt-2">
+            <form onSubmit={handlePassword} className="flex flex-col gap-4">
+              {emailField}
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between">
+                  <Label htmlFor="password">{t("passwordLabel")}</Label>
+                  <Link
+                    href="/forgot-password"
+                    className="text-xs text-muted-foreground underline-offset-4 hover:underline"
+                  >
+                    {t("forgotPasswordLink")}
+                  </Link>
+                </div>
+                <Input
+                  id="password"
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete="current-password"
+                  dir="ltr"
+                />
+              </div>
+              <Button type="submit" disabled={status === "sending"}>
+                {status === "sending" ? t("sending") : t("passwordSubmit")}
+              </Button>
+            </form>
+          </TabsContent>
+        </Tabs>
+      ) : (
+        magicLinkForm
+      )}
+
       {status === "not-configured" && (
         <p className="text-sm text-amber-600">{t("notConfigured")}</p>
       )}
-    </form>
+
+      {appConfig.auth.passwordEnabled && (
+        <p className="text-sm text-muted-foreground">
+          {t("noAccount")}{" "}
+          <Link
+            href="/sign-up"
+            className="font-medium text-foreground underline-offset-4 hover:underline"
+          >
+            {t("signUpLink")}
+          </Link>
+        </p>
+      )}
+    </div>
   );
 }

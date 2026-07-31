@@ -1,0 +1,27 @@
+---
+description: Yalla Kit contract - applies to every task in this repo
+alwaysApply: true
+---
+
+# Yalla Kit rules (Cursor)
+
+`AGENTS.md` at the repo root is the contract for ALL AI agents working
+here. Read it before writing any code and obey its hard rules, especially:
+
+1. RTL-safe Tailwind classes only (`ms-`/`me-`/`ps-`/`pe-`/`start-`/`end-`;
+   ESLint enforces this).
+2. Every user-facing string goes in BOTH `messages/en.json` and
+   `messages/ar.json` in the same edit (a parity test enforces it).
+3. No em or en dashes anywhere: code, comments, docs, copy (test-enforced).
+4. All env access goes through `src/lib/env.ts`; run `pnpm verify` after
+   every change and never finish with it failing.
+
+Deep topic guides live in `.claude/skills/<topic>/SKILL.md` (plain
+markdown, written for any agent, not just Claude): auth-handler,
+payments-handler, db-handler, plans-handler, credits, email-handler,
+i18n-content, rtl-ui, blog-creator, theme-handler, landing-sections,
+supabase-handler, milestone-tracker. Read the relevant one before
+touching its area.
+
+Guided workflows live in `.claude/commands/*.md` (e.g. `yalla.md` for the
+one-shot launch interview); follow them as step-by-step checklists.

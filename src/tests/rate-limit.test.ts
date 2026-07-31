@@ -10,30 +10,31 @@ describe("rateLimit", () => {
     vi.useRealTimers();
   });
 
-  it("allows up to the limit within a window, then blocks", () => {
+  // No Upstash env in tests, so these exercise the in-memory fallback.
+  it("allows up to the limit within a window, then blocks", async () => {
     const key = `test-${Math.random()}`;
-    expect(rateLimit(key, 3, 60_000)).toBe(true);
-    expect(rateLimit(key, 3, 60_000)).toBe(true);
-    expect(rateLimit(key, 3, 60_000)).toBe(true);
-    expect(rateLimit(key, 3, 60_000)).toBe(false);
-    expect(rateLimit(key, 3, 60_000)).toBe(false);
+    expect(await rateLimit(key, 3, 60_000)).toBe(true);
+    expect(await rateLimit(key, 3, 60_000)).toBe(true);
+    expect(await rateLimit(key, 3, 60_000)).toBe(true);
+    expect(await rateLimit(key, 3, 60_000)).toBe(false);
+    expect(await rateLimit(key, 3, 60_000)).toBe(false);
   });
 
-  it("resets after the window passes", () => {
+  it("resets after the window passes", async () => {
     const key = `test-${Math.random()}`;
-    expect(rateLimit(key, 1, 60_000)).toBe(true);
-    expect(rateLimit(key, 1, 60_000)).toBe(false);
+    expect(await rateLimit(key, 1, 60_000)).toBe(true);
+    expect(await rateLimit(key, 1, 60_000)).toBe(false);
 
     vi.advanceTimersByTime(60_001);
-    expect(rateLimit(key, 1, 60_000)).toBe(true);
+    expect(await rateLimit(key, 1, 60_000)).toBe(true);
   });
 
-  it("tracks keys independently", () => {
+  it("tracks keys independently", async () => {
     const a = `test-a-${Math.random()}`;
     const b = `test-b-${Math.random()}`;
-    expect(rateLimit(a, 1, 60_000)).toBe(true);
-    expect(rateLimit(a, 1, 60_000)).toBe(false);
-    expect(rateLimit(b, 1, 60_000)).toBe(true);
+    expect(await rateLimit(a, 1, 60_000)).toBe(true);
+    expect(await rateLimit(a, 1, 60_000)).toBe(false);
+    expect(await rateLimit(b, 1, 60_000)).toBe(true);
   });
 });
 

@@ -1,0 +1,9 @@
+# Paths stripped from `git archive` output, which is how the buyer zip is
+# built. Everything here stays in the private repo but never ships.
+
+# Internal tracker for building the kit itself. Buyers generate their own on
+# their first guided build (milestone-tracker skill).
+docs/build-progress.md export-ignore
+
+# Repo-only meta: the buyer archive is not a git checkout.
+.gitattributes export-ignore

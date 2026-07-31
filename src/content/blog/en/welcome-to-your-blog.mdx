@@ -1,0 +1,42 @@
+export const metadata = {
+  title: "Welcome to your new blog",
+  description:
+    "How this blog works, how to write your first post, and why every post exists in Arabic and English.",
+  date: "2026-07-08",
+  author: "Yalla Kit",
+  tags: ["bilingual", "content"],
+};
+
+Your product now has a blog, and it follows the same rule as everything else in this kit: **every post exists in both Arabic and English**.
+
+## How posts work
+
+A post is one MDX file per language:
+
+- `src/content/blog/en/your-post.mdx`
+- `src/content/blog/ar/your-post.mdx`
+
+Both files share the same slug (the file name), and a test fails the build if one language is missing. The post's data lives at the top of the file:
+
+```js
+export const metadata = {
+  title: "Your title",
+  description: "One sentence that sells the post.",
+  date: "2026-07-08",
+  author: "Your name",
+};
+```
+
+## What you can write
+
+Everything markdown gives you, plus tables and task lists:
+
+| You write     | You get          |
+| ------------- | ---------------- |
+| `**bold**`    | **bold**         |
+| `[link](url)` | a real link      |
+| `- item`      | a bulleted list  |
+
+> Quotes work too, and they sit on the correct side in Arabic.
+
+Ask your AI agent to "write a blog post about X" and it will create both language versions, matching this structure.

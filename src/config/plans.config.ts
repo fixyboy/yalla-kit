@@ -6,12 +6,18 @@
  * A test enforces that every plan id has entries in both locales.
  *
  * `providerIds` maps each plan to checkout ids per payment provider.
- * Fill these when you connect a provider (Polar/Paddle as merchant of
- * record, or MENA gateways like Moyasar/Paymob). Until then the pricing
- * page renders and CTAs route to sign-in.
+ * Fill these when you connect Stripe or Polar. Regional gateways can be
+ * added later through the provider adapter without changing plan ids.
  */
 
 export type PlanId = "free" | "pro" | "business";
+
+export type BillingInterval = "monthly" | "yearly";
+
+/** The payment-provider boundary requested for this build. */
+export const configuredPaymentProviders = ["stripe", "polar"] as const;
+
+export type PaymentProviderId = (typeof configuredPaymentProviders)[number];
 
 export interface Plan {
   id: PlanId;
@@ -23,12 +29,15 @@ export interface Plan {
     projects: number;
     teamMembers: number;
   };
-  providerIds: {
-    polar?: { monthly?: string; yearly?: string };
-    paddle?: { monthly?: string; yearly?: string };
-    moyasar?: { monthly?: string; yearly?: string };
-    paymob?: { monthly?: string; yearly?: string };
-  };
+  providerIds: Partial<
+    Record<
+      PaymentProviderId,
+      {
+        monthly?: string;
+        yearly?: string;
+      }
+    >
+  >;
   /** Visually emphasized on the pricing page. */
   highlighted?: boolean;
 }
@@ -62,4 +71,31 @@ export const defaultPlanId: PlanId = "free";
 
 export function getPlan(id: string): Plan {
   return plans.find((p) => p.id === id) ?? getPlan(defaultPlanId);
+}
+
+/**
+ * Reverse lookup used by payment webhooks: which plan and interval does a
+ * provider price/product id belong to?
+ */
+export function findPlanByProviderId(
+  provider: PaymentProviderId,
+  providerPlanId: string,
+  source: readonly Plan[] = plans,
+): { plan: Plan; interval: BillingInterval } | null {
+  for (const plan of source) {
+    const ids = plan.providerIds[provider];
+    if (!ids) continue;
+    if (ids.monthly === providerPlanId) return { plan, interval: "monthly" };
+    if (ids.yearly === providerPlanId) return { plan, interval: "yearly" };
+  }
+  return null;
+}
+
+/** Does at least one plan carry checkout ids for this provider? */
+export function planHasProviderIds(
+  plan: Plan,
+  provider: PaymentProviderId,
+  interval: BillingInterval,
+): boolean {
+  return Boolean(plan.providerIds[provider]?.[interval]);
 }

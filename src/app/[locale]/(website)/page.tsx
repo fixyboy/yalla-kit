@@ -11,8 +11,16 @@ import {
   Cta,
   Footer,
 } from "@/components/sections";
+import { getPlanPresentations } from "@/lib/plans/presentation-server";
 
-export default function HomePage() {
+export default async function HomePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const presentations = await getPlanPresentations(locale);
+
   return (
     <div className="flex min-h-dvh flex-col">
       <SiteHeader />
@@ -23,7 +31,7 @@ export default function HomePage() {
         <HowItWorks />
         <WithWithout />
         <Testimonials />
-        <PricingSection />
+        <PricingSection presentations={presentations} />
         <Faq />
         <Cta />
       </main>

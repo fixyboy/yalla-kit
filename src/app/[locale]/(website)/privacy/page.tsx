@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { LegalPage } from "@/components/legal-page";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -8,7 +9,12 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "legal.privacy" });
-  return { title: t("title") };
+  return pageMetadata({
+    locale,
+    path: "/privacy",
+    title: t("title"),
+    description: t("intro"),
+  });
 }
 
 export default function PrivacyPage() {

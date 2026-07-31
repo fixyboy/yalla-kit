@@ -16,6 +16,12 @@ export async function SiteHeader() {
           <Button variant="ghost" asChild className="hidden sm:inline-flex">
             <Link href="/pricing">{t("pricing")}</Link>
           </Button>
+          <Button variant="ghost" asChild className="hidden lg:inline-flex">
+            <Link href="/about">{t("about")}</Link>
+          </Button>
+          <Button variant="ghost" asChild className="hidden sm:inline-flex">
+            <Link href="/blog">{t("blog")}</Link>
+          </Button>
           <Button variant="ghost" asChild className="hidden sm:inline-flex">
             <Link href="/contact">{t("contact")}</Link>
           </Button>

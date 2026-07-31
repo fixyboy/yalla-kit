@@ -12,6 +12,11 @@ Whatever the host, three things always need updating for production:
 3. If Google sign-in is enabled, add the production domain to the Google OAuth
    client too.
 
+Before the first production deploy, apply every migration through 0016 and
+review `docs/parity-features.md`. Set `SUPABASE_SERVICE_ROLE_KEY` for admin,
+lifetime, credit, and background-job operations. Set `CRON_SECRET` if either
+scheduled workflow is enabled.
+
 ## Keep your free Supabase project awake
 
 Supabase pauses free-tier projects after 7 days without API activity. A paused
@@ -31,6 +36,10 @@ from the dashboard. The kit ships a complete workaround:
 - The more set-and-forget option: point any free uptime pinger (UptimeRobot,
   cron-job.org) at `https://yourdomain.com/api/health`. It pings forever with
   no GitHub involvement, plus you get downtime alerts for free.
+
+Container platforms should use `/api/health?shallow=1` for liveness. That mode
+checks the Next.js process without marking a healthy container dead during a
+temporary Supabase outage.
 
 If the project still gets paused (laptop-only projects with no deploy yet),
 restore it in the Supabase dashboard and ping the endpoint manually. Upgrading
@@ -86,3 +95,34 @@ If your domain serves a PHP/LiteSpeed placeholder page instead of the app, the
 cause is usually a duplicate website entry for the same domain in hPanel
 (one PHP, one Node.js). Open hPanel → **Websites** and delete the PHP one. The
 Node.js deployment then takes over the domain.
+
+## Deploying with Docker
+
+The production `Dockerfile` builds Next.js standalone output, runs as an
+unprivileged user, exposes port 3000, and includes a shallow health check.
+
+```bash
+docker build -t yalla-kit .
+docker run --env-file .env.production -p 3000:3000 yalla-kit
+```
+
+For local container development:
+
+```bash
+docker compose up --build
+```
+
+Environment files are excluded from image builds. Supply secrets at runtime
+through the host, orchestrator, or `--env-file`; never copy them into the
+Dockerfile.
+
+## Running the retry queue
+
+The queue endpoint is `POST /api/cron/jobs` and accepts only
+`Authorization: Bearer <CRON_SECRET>`. GitHub Actions calls it every ten
+minutes. Any scheduler that can send that header can replace GitHub. Run only
+one or many workers: database claims are atomic and concurrent-safe.
+
+Monitor `background_jobs` with the Supabase table editor or a server-only admin
+tool. Repeated failures end in `failed` with `last_error`; do not expose this
+table through a browser policy because payloads may contain private data.

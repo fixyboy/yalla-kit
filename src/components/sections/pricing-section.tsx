@@ -15,13 +15,20 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import type { PlanPresentationMap } from "@/lib/plans/presentation";
 
 /**
  * Pricing cards with a monthly/annual toggle. Prices come from
  * src/config/plans.config.ts (monthlyPrice, yearlyPrice); all copy lives in
  * messages under `pricing`. Used on both the landing page and /pricing.
  */
-export function PricingSection({ showHeading = true }: { showHeading?: boolean }) {
+export function PricingSection({
+  showHeading = true,
+  presentations = {},
+}: {
+  showHeading?: boolean;
+  presentations?: PlanPresentationMap;
+}) {
   const t = useTranslations("pricing");
   const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
 
@@ -72,22 +79,31 @@ export function PricingSection({ showHeading = true }: { showHeading?: boolean }
       </div>
 
       <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {plans.map((plan) => {
-          const features = t.raw(`plans.${plan.id}.features`) as string[];
+        {plans.filter((plan) => !presentations[plan.id]?.hidden).map((plan) => {
+          const presentation = presentations[plan.id];
+          const features = presentation
+            ? presentation.features
+            : (t.raw(`plans.${plan.id}.features`) as string[]);
           const price =
             period === "monthly" ? plan.monthlyPrice : plan.yearlyPrice;
+          const highlighted = presentation
+            ? presentation.highlighted
+            : plan.highlighted;
           return (
             <Card
               key={plan.id}
-              className={plan.highlighted ? "border-primary shadow-lg" : ""}
+              className={highlighted ? "border-primary shadow-lg" : ""}
             >
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <CardTitle>{t(`plans.${plan.id}.name`)}</CardTitle>
-                  {plan.highlighted && <Badge>{t("popular")}</Badge>}
+                  <CardTitle>
+                    {presentation?.name || t(`plans.${plan.id}.name`)}
+                  </CardTitle>
+                  {highlighted && <Badge>{t("popular")}</Badge>}
                 </div>
                 <CardDescription>
-                  {t(`plans.${plan.id}.description`)}
+                  {presentation?.description ||
+                    t(`plans.${plan.id}.description`)}
                 </CardDescription>
                 <p className="pt-4 text-4xl font-bold">
                   {price === null ? (
@@ -118,9 +134,19 @@ export function PricingSection({ showHeading = true }: { showHeading?: boolean }
                 <Button
                   asChild
                   className="w-full"
-                  variant={plan.highlighted ? "default" : "outline"}
+                  variant={highlighted ? "default" : "outline"}
                 >
-                  <Link href="/sign-in">{t(`plans.${plan.id}.cta`)}</Link>
+                  {/* Paid plans deep-link into billing; the proxy sends
+                      signed-out visitors through sign-in first. */}
+                  <Link
+                    href={
+                      price === null
+                        ? "/sign-in"
+                        : `/app/billing?plan=${plan.id}&interval=${period}`
+                    }
+                  >
+                    {t(`plans.${plan.id}.cta`)}
+                  </Link>
                 </Button>
               </CardFooter>
             </Card>

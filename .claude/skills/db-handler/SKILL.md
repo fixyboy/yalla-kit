@@ -14,6 +14,7 @@ Schema lives in `supabase/migrations/*.sql` - numbered, append-only files. Never
 3. **Insert-only public tables** (waitlist, contacts): policy allows `insert` for `anon, authenticated`, no select policy → readable only from the dashboard/service role.
 4. **User-owned tables**: follow the `profiles` pattern (0001) - `auth.uid() = user_id` for select/update, column-level grants to block users from editing privileged columns (like `plan_id`).
 5. **Auto-provisioning**: the `on_auth_user_created` trigger creates a profile per signup. Extend `handle_new_user()` if new per-user rows are needed.
+6. **Mirror every migration in Drizzle**: `src/db/schema/*.ts` hand-mirrors the SQL (one file per table, exported from `index.ts`). SQL is the single source of truth; NEVER run `drizzle-kit generate`/`push`. When a migration adds or alters a table, update its schema file in the same change.
 
 ## Applying migrations
 
@@ -22,10 +23,10 @@ Schema lives in `supabase/migrations/*.sql` - numbered, append-only files. Never
 
 ## Querying from code
 
-- Server: `createClient` from `@/lib/supabase/server` (respects RLS as the signed-in user)
-- Always handle the `error` return - Supabase doesn't throw.
-- Keep the kit's no-config guarantee: check `hasSupabaseEnv()` before querying in pages that must render without Supabase.
+Three clients; pick by trust level:
 
-## Privileged writes (plan changes, admin)
+- **User context (default)**: `createClient` from `@/lib/supabase/server` - respects RLS as the signed-in user. Always handle the `error` return; Supabase doesn't throw.
+- **Admin operations**: `createAdminClient` from `@/lib/supabase/admin` - service role, bypasses RLS, server-only. Only in code paths that verified the caller first (`requireAdmin()` from `@/lib/auth/require-admin`).
+- **Webhooks / background work**: Drizzle via `getDb()` from `@/db` - typed queries over the direct connection (`DATABASE_URL`), bypasses RLS, server-only. Works with Supabase's pooler (default, postgres.js) OR a Neon URL (auto-detected, serverless HTTP driver; force with `DATABASE_DRIVER`). Auth/profiles/RLS always stay in Supabase.
 
-Use the service role key (server-only, `SUPABASE_SERVICE_ROLE_KEY`) in dedicated server code - never in anything reachable by user input without authorization checks.
+Keep the kit's no-config guarantee: check `hasSupabaseEnv()` / `hasServiceRoleEnv()` / `hasDatabaseEnv()` before querying in pages that must render without configuration.

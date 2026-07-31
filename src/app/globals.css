@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
 /*
    ---break---
    */
@@ -10,8 +11,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   /*
-   * One font stack for both directions: Latin glyphs render with Geist,
-   * Arabic glyphs fall through to IBM Plex Sans Arabic.
+   * One font stack for both directions: Latin glyphs render with Readex Pro,
+   * Arabic glyphs fall through to Noto Kufi Arabic.
    */
   --font-sans: var(--font-latin), var(--font-arabic), ui-sans-serif, system-ui,
     sans-serif;
@@ -65,6 +66,21 @@ body {
   --animate-marquee: marquee var(--duration, 40s) linear infinite;
   --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear
     infinite;
+  --animate-shine: shine var(--duration, 14s) infinite linear;
+}
+
+/* Shine (used by src/components/ui/shine-border.tsx). Position-based, so it
+   is direction-agnostic and needs no RTL flip. */
+@keyframes shine {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  to {
+    background-position: 0% 0%;
+  }
 }
 
 @keyframes marquee {
@@ -89,6 +105,24 @@ body {
 
 [dir="rtl"] {
   --marquee-flip: -1;
+}
+
+/* The typography plugin uses physical padding/margins for lists, quotes,
+   and code blocks; mirror them under RTL so Arabic prose (the blog)
+   indents on the correct side. */
+[dir="rtl"] .prose :where(ul, ol) {
+  padding-left: 0;
+  padding-right: 1.625em;
+}
+[dir="rtl"] .prose :where(blockquote) {
+  border-left-width: 0;
+  border-right-width: 0.25rem;
+  padding-left: 0;
+  padding-right: 1em;
+}
+[dir="rtl"] .prose :where(li) {
+  padding-left: 0;
+  padding-right: 0.375em;
 }
 
 @utility paused {
@@ -190,4 +224,188 @@ body {
   html {
     @apply font-sans;
   }
+}
+
+/* ── Brand themes ─────────────────────────────────────────────────────
+   Accent-token overrides selected by appConfig.theme (applied as a
+   .theme-<name> class on <html> by src/app/[locale]/layout.tsx).
+   Each theme recolors: primary, focus ring, sidebar accent, charts.
+   Backgrounds stay neutral so content keeps maximum contrast.
+
+   Rules for these blocks (do not break them):
+   - Keep them AFTER the :root and .dark blocks above.
+   - The `.dark.theme-x` block must override every property the
+     `.theme-x` block sets, otherwise light values leak into dark mode.
+   - Colors are direction-neutral; nothing here needs RTL treatment.
+   Add a custom theme by copying a pair, then register the name in
+   `themes` in src/config/app.config.ts (see the theme-handler skill). */
+
+.theme-ocean {
+  --primary: oklch(0.546 0.245 262.881);
+  --primary-foreground: oklch(0.97 0.014 254.604);
+  --ring: oklch(0.623 0.214 259.815);
+  --sidebar-primary: oklch(0.546 0.245 262.881);
+  --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
+  --sidebar-ring: oklch(0.623 0.214 259.815);
+  --chart-1: oklch(0.623 0.214 259.815);
+  --chart-2: oklch(0.546 0.245 262.881);
+  --chart-3: oklch(0.707 0.165 254.624);
+  --chart-4: oklch(0.488 0.243 264.376);
+  --chart-5: oklch(0.809 0.105 251.813);
+}
+
+.dark.theme-ocean {
+  --primary: oklch(0.623 0.214 259.815);
+  --primary-foreground: oklch(0.97 0.014 254.604);
+  --ring: oklch(0.623 0.214 259.815);
+  --sidebar-primary: oklch(0.623 0.214 259.815);
+  --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
+  --sidebar-ring: oklch(0.623 0.214 259.815);
+  --chart-1: oklch(0.707 0.165 254.624);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.809 0.105 251.813);
+  --chart-4: oklch(0.546 0.245 262.881);
+  --chart-5: oklch(0.882 0.059 254.128);
+}
+
+.theme-emerald {
+  --primary: oklch(0.596 0.145 163.225);
+  --primary-foreground: oklch(0.979 0.021 166.113);
+  --ring: oklch(0.696 0.17 162.48);
+  --sidebar-primary: oklch(0.596 0.145 163.225);
+  --sidebar-primary-foreground: oklch(0.979 0.021 166.113);
+  --sidebar-ring: oklch(0.696 0.17 162.48);
+  --chart-1: oklch(0.696 0.17 162.48);
+  --chart-2: oklch(0.596 0.145 163.225);
+  --chart-3: oklch(0.765 0.177 163.223);
+  --chart-4: oklch(0.508 0.118 165.612);
+  --chart-5: oklch(0.845 0.143 164.978);
+}
+
+.dark.theme-emerald {
+  --primary: oklch(0.696 0.17 162.48);
+  --primary-foreground: oklch(0.262 0.051 172.552);
+  --ring: oklch(0.696 0.17 162.48);
+  --sidebar-primary: oklch(0.696 0.17 162.48);
+  --sidebar-primary-foreground: oklch(0.262 0.051 172.552);
+  --sidebar-ring: oklch(0.696 0.17 162.48);
+  --chart-1: oklch(0.765 0.177 163.223);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.845 0.143 164.978);
+  --chart-4: oklch(0.596 0.145 163.225);
+  --chart-5: oklch(0.905 0.093 164.15);
+}
+
+.theme-violet {
+  --primary: oklch(0.541 0.281 293.009);
+  --primary-foreground: oklch(0.969 0.016 293.756);
+  --ring: oklch(0.606 0.25 292.717);
+  --sidebar-primary: oklch(0.541 0.281 293.009);
+  --sidebar-primary-foreground: oklch(0.969 0.016 293.756);
+  --sidebar-ring: oklch(0.606 0.25 292.717);
+  --chart-1: oklch(0.606 0.25 292.717);
+  --chart-2: oklch(0.541 0.281 293.009);
+  --chart-3: oklch(0.702 0.183 293.541);
+  --chart-4: oklch(0.491 0.27 292.581);
+  --chart-5: oklch(0.811 0.111 293.571);
+}
+
+.dark.theme-violet {
+  --primary: oklch(0.606 0.25 292.717);
+  --primary-foreground: oklch(0.969 0.016 293.756);
+  --ring: oklch(0.606 0.25 292.717);
+  --sidebar-primary: oklch(0.606 0.25 292.717);
+  --sidebar-primary-foreground: oklch(0.969 0.016 293.756);
+  --sidebar-ring: oklch(0.606 0.25 292.717);
+  --chart-1: oklch(0.702 0.183 293.541);
+  --chart-2: oklch(0.606 0.25 292.717);
+  --chart-3: oklch(0.811 0.111 293.571);
+  --chart-4: oklch(0.541 0.281 293.009);
+  --chart-5: oklch(0.894 0.057 293.283);
+}
+
+.theme-sunset {
+  --primary: oklch(0.646 0.222 41.116);
+  --primary-foreground: oklch(0.98 0.016 73.684);
+  --ring: oklch(0.705 0.213 47.604);
+  --sidebar-primary: oklch(0.646 0.222 41.116);
+  --sidebar-primary-foreground: oklch(0.98 0.016 73.684);
+  --sidebar-ring: oklch(0.705 0.213 47.604);
+  --chart-1: oklch(0.705 0.213 47.604);
+  --chart-2: oklch(0.646 0.222 41.116);
+  --chart-3: oklch(0.75 0.183 55.934);
+  --chart-4: oklch(0.553 0.195 38.402);
+  --chart-5: oklch(0.837 0.128 66.29);
+}
+
+.dark.theme-sunset {
+  --primary: oklch(0.705 0.213 47.604);
+  --primary-foreground: oklch(0.266 0.079 36.259);
+  --ring: oklch(0.705 0.213 47.604);
+  --sidebar-primary: oklch(0.705 0.213 47.604);
+  --sidebar-primary-foreground: oklch(0.266 0.079 36.259);
+  --sidebar-ring: oklch(0.705 0.213 47.604);
+  --chart-1: oklch(0.75 0.183 55.934);
+  --chart-2: oklch(0.705 0.213 47.604);
+  --chart-3: oklch(0.837 0.128 66.29);
+  --chart-4: oklch(0.646 0.222 41.116);
+  --chart-5: oklch(0.901 0.076 70.697);
+}
+
+.theme-rose {
+  --primary: oklch(0.586 0.253 17.585);
+  --primary-foreground: oklch(0.969 0.015 12.422);
+  --ring: oklch(0.645 0.246 16.439);
+  --sidebar-primary: oklch(0.586 0.253 17.585);
+  --sidebar-primary-foreground: oklch(0.969 0.015 12.422);
+  --sidebar-ring: oklch(0.645 0.246 16.439);
+  --chart-1: oklch(0.645 0.246 16.439);
+  --chart-2: oklch(0.586 0.253 17.585);
+  --chart-3: oklch(0.712 0.194 13.428);
+  --chart-4: oklch(0.514 0.222 16.935);
+  --chart-5: oklch(0.81 0.117 11.638);
+}
+
+.dark.theme-rose {
+  --primary: oklch(0.645 0.246 16.439);
+  --primary-foreground: oklch(0.969 0.015 12.422);
+  --ring: oklch(0.645 0.246 16.439);
+  --sidebar-primary: oklch(0.645 0.246 16.439);
+  --sidebar-primary-foreground: oklch(0.969 0.015 12.422);
+  --sidebar-ring: oklch(0.645 0.246 16.439);
+  --chart-1: oklch(0.712 0.194 13.428);
+  --chart-2: oklch(0.645 0.246 16.439);
+  --chart-3: oklch(0.81 0.117 11.638);
+  --chart-4: oklch(0.586 0.253 17.585);
+  --chart-5: oklch(0.892 0.058 10.001);
+}
+
+/* Gold uses DARK text on the primary, in both modes: amber is too light
+   for white text to pass contrast. */
+.theme-gold {
+  --primary: oklch(0.769 0.188 70.08);
+  --primary-foreground: oklch(0.279 0.077 45.635);
+  --ring: oklch(0.769 0.188 70.08);
+  --sidebar-primary: oklch(0.769 0.188 70.08);
+  --sidebar-primary-foreground: oklch(0.279 0.077 45.635);
+  --sidebar-ring: oklch(0.769 0.188 70.08);
+  --chart-1: oklch(0.769 0.188 70.08);
+  --chart-2: oklch(0.666 0.179 58.318);
+  --chart-3: oklch(0.828 0.189 84.429);
+  --chart-4: oklch(0.555 0.163 48.998);
+  --chart-5: oklch(0.879 0.169 91.605);
+}
+
+.dark.theme-gold {
+  --primary: oklch(0.828 0.189 84.429);
+  --primary-foreground: oklch(0.279 0.077 45.635);
+  --ring: oklch(0.828 0.189 84.429);
+  --sidebar-primary: oklch(0.828 0.189 84.429);
+  --sidebar-primary-foreground: oklch(0.279 0.077 45.635);
+  --sidebar-ring: oklch(0.828 0.189 84.429);
+  --chart-1: oklch(0.828 0.189 84.429);
+  --chart-2: oklch(0.769 0.188 70.08);
+  --chart-3: oklch(0.879 0.169 91.605);
+  --chart-4: oklch(0.666 0.179 58.318);
+  --chart-5: oklch(0.924 0.12 95.746);
 }

@@ -1,8 +1,4 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
-import { SiteHeader } from "@/components/site-header";
-import { SignOutButton } from "@/components/sign-out-button";
-import { Button } from "@/components/ui/button";
 import { hasSupabaseEnv } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 import { getUserPlan } from "@/lib/plans/get-user-plan";
@@ -78,20 +74,8 @@ export default async function DashboardPage() {
   const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
 
   return (
-    <div className="flex min-h-dvh flex-col">
-      <SiteHeader />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-16">
-        <div className="flex items-center justify-between">
-          <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
-          {configured && (
-            <div className="flex items-center gap-2">
-              <Button asChild variant="outline" size="sm">
-                <Link href="/app/settings">{t("settingsLink")}</Link>
-              </Button>
-              <SignOutButton />
-            </div>
-          )}
-        </div>
+    <div className="mx-auto w-full max-w-5xl">
+      <h1 className="text-3xl font-bold tracking-tight">{t("title")}</h1>
 
         {!configured ? (
           <Card className="mt-8 border-amber-500/40 bg-amber-500/5">
@@ -179,7 +163,6 @@ export default async function DashboardPage() {
             )}
           </>
         )}
-      </main>
     </div>
   );
 }
