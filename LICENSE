@@ -1,0 +1,22 @@
+Copyright (c) 2026 Fouad Hassanein. All rights reserved.
+
+Yalla Kit is a commercial product. This repository is its public product
+page and issue tracker. It contains documentation only.
+
+No licence is granted to the Yalla Kit source code, templates, agent
+instructions or any other material that ships with the product, whether by
+this repository, by its contents, or by implication. Use of the product is
+governed by the licence agreement supplied with a purchase.
+
+The contents of this repository, meaning the documentation files it holds,
+may be quoted for the purpose of review, comparison or commentary, with
+attribution. They may not be republished as your own.
+
+The techniques described here are not claimed as property. Logical CSS
+properties, lint rules that reject physical direction utilities, and tests
+that enforce translation parity are general practice, and you are welcome to
+implement them in your own projects without reference to this product.
+
+THE DOCUMENTATION IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO
+EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM ITS USE.
