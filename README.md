@@ -112,4 +112,4 @@ This kit assumes an agent does the building, and it works the same in **Claude C
 
 ## License
 
-Yalla Kit is commercial software. See [LICENSE.md](./LICENSE.md): one license per developer, unlimited end products (yours or clients'), no redistribution and no derivative boilerplates.
+MIT. See [LICENSE.md](./LICENSE.md). Use it for anything, commercial work included, with no seat limit and no restriction on redistribution. Keep the copyright notice and the rest is yours.
